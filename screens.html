@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모이면온다 화면 목록</title>
+<style>
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;background:#FFFFFF;color:#15161A}
+main{max-width:880px;margin:0 auto;padding:40px 20px}
+h1{margin:0;font-size:34px;font-weight:900}h1 span{color:#B84E0B}
+p{color:#4B4F5A;line-height:1.6}
+h2{font-size:20px;margin:32px 0 12px}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+a{display:block;padding:16px;border:1px solid #E3E5EA;border-radius:12px;background:#F4F5F7;color:#15161A;text-decoration:none;min-height:44px;box-sizing:border-box}
+a:hover{border-color:#FF8A3D}a b{display:block;font-size:17px}a small{color:#4B4F5A;font-size:13px}
+.note{background:#FFF1D6;color:#5A3A00;border-radius:10px;padding:12px 16px;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>모이면<span>온다</span> 시험 버전</h1>
+<p>팬이 만나고 싶은 스타를 골라 '만나고 싶어요'를 누르고, 목표 인원이 모이면 팬미팅이 열리는 서비스의 화면 시안입니다. 모든 스타 이름과 숫자는 지어낸 예시이고, [ ] 안은 아직 정하지 않은 값입니다.</p>
+<p class="note">사이트 첫 주소로 들어오면 PC는 PC 화면, 휴대폰은 모바일 화면이 자동으로 열려요. 이 목록에서 누르면 고른 화면으로 봐요.<br>시험 버전이라 저장·결제·문자 전송은 하지 않습니다. 버튼을 누르면 화면 안에서만 바뀝니다.</p>
+<h2>모바일 화면 (휴대폰으로 열면 가장 잘 보여요)</h2>
+<ul>
+<li><a href="Main.dc.html?view=m"><b>첫 화면</b><small>스타 고르기 · 곧 열려요</small></a></li>
+<li><a href="Star.dc.html?view=m"><b>스타 상세</b><small>만나고 싶어요 · 지도 · 오시는 길</small></a></li>
+<li><a href="Filter.dc.html"><b>필터</b><small>분야 · 장르 · 성별 · 지역</small></a></li>
+<li><a href="Map.dc.html"><b>지도</b><small>모이는 장소 · 지역별 인원</small></a></li>
+<li><a href="Search.dc.html"><b>검색</b><small>결과 · 결과 없음 · 요청하기</small></a></li>
+<li><a href="MyJoin.dc.html"><b>내 신청</b><small>진행 중 · 확정 · 지난 팬미팅</small></a></li>
+<li><a href="Login.dc.html"><b>로그인·가입</b><small>카카오 가입 · 약관 동의</small></a></li>
+<li><a href="States.dc.html"><b>상태 모음</b><small>확정 · 자동 취소 · 오류 등</small></a></li>
+</ul>
+<h2>PC 화면</h2>
+<ul>
+<li><a href="PcHome.dc.html?view=pc"><b>PC 첫 화면</b><small>왼쪽 필터 · 스타 목록 · 입점 안내</small></a></li>
+<li><a href="PcStar.dc.html?view=pc"><b>PC 스타 상세</b><small>오른쪽 신청 칸</small></a></li>
+</ul>
+</main>
+</body>
+</html>
