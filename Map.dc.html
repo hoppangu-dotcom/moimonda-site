@@ -21,7 +21,7 @@ label:focus-within{border-color:#1D5FD1 !important;box-shadow:0 0 0 3px rgba(29,
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </helmet>
-<div style="position: relative; width: 390px; height: 1840px; overflow: hidden; background: #FFFFFF; color: #15161A; font-family: 'Noto Sans KR', system-ui, sans-serif; display: flex; flex-direction: column; line-height: 1.5">
+<div style="position: relative; width: 390px; height: 1940px; overflow: clip; background: #FFFFFF; color: #15161A; font-family: 'Noto Sans KR', system-ui, sans-serif; display: flex; flex-direction: column; line-height: 1.5">
 
   <header style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 6px 16px; background: rgba(255,255,255,0.96); border-bottom: 1px solid #E3E5EA">
     <a href="Main.dc.html" style="font-size: 22px; font-weight: 900; letter-spacing: -0.5px; line-height: 1.2">모이면<span style="color: #B84E0B">온다</span></a>
@@ -184,7 +184,7 @@ label:focus-within{border-color:#1D5FD1 !important;box-shadow:0 0 0 3px rgba(29,
     </sc-if>
   </section>
 
-  <nav aria-label="아래 메뉴" style="position: absolute; left: 0; right: 0; bottom: 0; height: calc(76px + env(safe-area-inset-bottom)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); border-top: 1px solid #E3E5EA; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); box-sizing: border-box">
+  <nav aria-label="아래 메뉴" style="position: sticky; bottom: 0; z-index: 20; flex: none; margin-top: auto; height: calc(76px + env(safe-area-inset-bottom)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); border-top: 1px solid #E3E5EA; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); box-sizing: border-box">
     <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
       <a href="{{t.href}}" aria-current="{{t.current}}" style="{{t.style}}">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="{{t.fill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
@@ -194,7 +194,7 @@ label:focus-within{border-color:#1D5FD1 !important;box-shadow:0 0 0 3px rgba(29,
   </nav>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1840}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1940}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);

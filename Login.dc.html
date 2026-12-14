@@ -21,7 +21,7 @@ input::placeholder{color:#6B6F7A}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </helmet>
-<div style="position: relative; width: 390px; height: 1720px; overflow: hidden; background: #FFFFFF; color: #15161A; font-family: 'Noto Sans KR', system-ui, sans-serif; line-height: 1.5; display: flex; flex-direction: column">
+<div style="position: relative; width: 390px; height: 1720px; overflow: clip; background: #FFFFFF; color: #15161A; font-family: 'Noto Sans KR', system-ui, sans-serif; line-height: 1.5; display: flex; flex-direction: column">
 
   <span class="sr" role="status" aria-live="polite">{{liveMsg}}</span>
 
@@ -215,9 +215,9 @@ input::placeholder{color:#6B6F7A}
 
   <p style="flex: none; margin: 8px 16px 0; font-size: 13px; color: #4B4F5A; line-height: 1.5; text-align: center">만나고 싶어요는 무료예요 · 카드 등록 없음 · 자동 결제 없음</p>
 
-  <div aria-hidden="true" style="flex: none; height: 110px"></div>
+  <div aria-hidden="true" style="flex: none; height: 34px"></div>
 
-  <nav aria-label="아래 메뉴" style="position: absolute; left: 0; right: 0; bottom: 0; height: calc(76px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); border-top: 1px solid #E3E5EA; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); box-sizing: border-box">
+  <nav aria-label="아래 메뉴" style="position: sticky; bottom: 0; z-index: 20; flex: none; margin-top: auto; height: calc(76px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); border-top: 1px solid #E3E5EA; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); box-sizing: border-box">
     <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
       <a href="{{t.href}}" aria-current="{{t.current}}" style="{{t.style}}">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="{{t.fill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
