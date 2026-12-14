@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>모이면온다 내 신청</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+html{scroll-padding-bottom:120px}
+body{margin:0;background:#FFFFFF}
+a{color:inherit;text-decoration:none}
+a:focus-visible, button:focus-visible, input:focus-visible{outline:3px solid #1D5FD1;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1320px; overflow: hidden; background: #FFFFFF; color: #15161A; font-family: 'Noto Sans KR', system-ui, sans-serif; line-height: 1.5; display: flex; flex-direction: column">
+
+  <span class="sr" role="status" aria-live="polite">{{liveMsg}}</span>
+
+  <header style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 8px 6px 16px; background: rgba(255,255,255,0.96); border-bottom: 1px solid #E3E5EA">
+    <a href="Main.dc.html" aria-label="모이면온다 홈" style="font-size: 22px; font-weight: 900; letter-spacing: -0.5px; line-height: 1.2">모이면<span style="color: #B84E0B">온다</span></a>
+    <div style="display: flex; align-items: center; gap: 2px">
+      <button onClick="{{toggleLang}}" aria-label="{{langAria}}" style="min-width: 44px; height: 44px; padding: 0 10px; border: 1px solid #E3E5EA; border-radius: 22px; background: #FFFFFF; color: #15161A; font-family: inherit; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 4px; cursor: pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"></path></svg>
+        <span>{{langLabel}}</span>
+      </button>
+      <a href="Search.dc.html" aria-label="스타 검색" style="width: 44px; height: 44px; color: #15161A; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      </a>
+      <button aria-label="알림" style="width: 44px; height: 44px; border: 0; background: transparent; color: #15161A; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 003.4 0"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div style="flex: none; padding: 18px 16px 6px; display: flex; flex-direction: column; gap: 2px">
+    <h1 style="margin: 0; font-size: 24px; font-weight: 900; letter-spacing: -0.5px; line-height: 1.3">내 신청</h1>
+    <p style="margin: 0; font-size: 14px; color: #4B4F5A">만나고 싶어요를 누른 팬미팅을 모아 봤어요</p>
+  </div>
+
+  <div role="tablist" aria-label="신청 상태" style="flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 8px; border-bottom: 1px solid #E3E5EA">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+      <button role="tab" id="{{t.id}}" aria-selected="{{t.selected}}" onClick="{{t.select}}" style="{{t.style}}">
+        <span style="font-size: 15px; line-height: 1.3; white-space: nowrap">{{t.label}} <span style="font-variant-numeric: tabular-nums">{{t.count}}</span></span>
+        <span aria-hidden="true" style="{{t.barStyle}}"></span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div role="tabpanel" aria-labelledby="{{panelLabel}}" style="flex: none; padding: 16px 16px 0; display: flex; flex-direction: column; gap: 14px">
+
+    <sc-if value="{{showEmpty}}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 48px 16px 40px; border-radius: 12px; background: #F4F5F7; border: 1px solid #E3E5EA; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#4B4F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v4a2 2 0 000 4v4H3v-4a2 2 0 000-4zM9 7v12"></path></svg>
+        <h2 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3">아직 신청한 팬미팅이 없어요</h2>
+        <p style="margin: 0; font-size: 15px; color: #4B4F5A">{{emptyText}}</p>
+        <a href="Main.dc.html" style="margin-top: 6px; height: 52px; padding: 0 24px; border-radius: 10px; background: #FF8A3D; color: #1A0E05; font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 4px">스타 둘러보기 <span aria-hidden="true" style="font-size: 18px">›</span></a>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showOngoing}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <p style="margin: 0; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #4B4F5A">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B84E0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          지금은 0원 · 목표가 차면 알림을 보내 드려요 · 자동 결제 없음
+        </p>
+
+        <sc-if value="{{haruOn}}" hint-placeholder-val="{{ true }}">
+          <article aria-labelledby="h-haru" style="border: 1px solid #E3E5EA; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; background: #FFFFFF">
+            <div style="display: flex; gap: 12px; align-items: center">
+              <div aria-hidden="true" style="flex: none; width: 64px; height: 64px; border-radius: 10px; background: #7A3B2E url(photos/haru.jpg) center 18%/cover; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; color: #FFFFFF"></div>
+              <div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+                <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                  <span style="{{haruDueBadgeStyle}}">D-3</span>
+                  <span style="font-size: 13px; font-weight: 700; padding: 1px 8px; border-radius: 4px; background: #F4F5F7; color: #4B4F5A">투표 중</span>
+                </div>
+                <h2 id="h-haru" style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3"><a href="Star.dc.html">하루의 첫 팬미팅</a></h2>
+                <span style="font-size: 13px; color: #4B4F5A">먹방 유튜버</span>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+              <span style="font-size: 16px; font-weight: 700; line-height: 1.3"><b style="color: #B84E0B; font-variant-numeric: tabular-nums">{{haruRemain}}명</b>만 더 모이면 열려요</span>
+              <span style="font-size: 13px; color: #4B4F5A; font-variant-numeric: tabular-nums; white-space: nowrap">{{haruCount}} / {{haruGoal}}명</span>
+            </div>
+            <div role="progressbar" aria-label="모인 인원" aria-valuemin="0" aria-valuemax="{{haruGoal}}" aria-valuenow="{{haruCount}}" aria-valuetext="{{haruValueText}}" style="height: 8px; background: #E8E9ED; border-radius: 4px; overflow: hidden">
+              <div style="height: 8px; background: #FF8A3D; border-radius: 4px; width: {{haruPct}}%; transition: width .6s ease-out"></div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+              <span style="{{haruDueStyle}}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+                {{haruDueText}}
+              </span>
+              <span style="font-size: 13px; color: #4B4F5A">못 채우면 자동 취소</span>
+            </div>
+
+            <div style="padding: 12px; border-radius: 10px; background: #F4F5F7; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 13px; color: #4B4F5A">내가 고른 장소·날짜</span>
+              <span style="font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 005 9.5C5 14.9 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+                서울 강남 · 1월 18일(토)
+              </span>
+              <span style="font-size: 13px; color: #4B4F5A">지금 1위 · 가장 많이 고른 장소·날짜에서 열려요</span>
+            </div>
+
+            <button onClick="{{haruShare}}" style="height: 52px; border-radius: 10px; border: 0; background: #FF8A3D; color: #1A0E05; font-family: inherit; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>
+              친구에게 알리기
+            </button>
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <a href="Star.dc.html" style="min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: #15161A">팬미팅 보기 <span aria-hidden="true" style="font-size: 16px; margin-left: 4px">›</span></a>
+              <button onClick="{{haruCancel}}" aria-label="하루의 첫 팬미팅 신청 취소" style="height: 44px; padding: 0 4px; border: 0; background: transparent; font-family: inherit; font-size: 15px; color: #4B4F5A; text-decoration: underline; cursor: pointer">신청 취소</button>
+            </div>
+          </article>
+        </sc-if>
+
+        <sc-for list="{{others}}" as="o" hint-placeholder-count="2">
+          <article aria-label="{{o.aria}}" style="border: 1px solid #E3E5EA; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
+            <div style="display: flex; gap: 12px; align-items: center">
+              <div aria-hidden="true" style="flex: none; width: 52px; height: 52px; border-radius: 10px; background: {{o.tint}}; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; color: #FFFFFF">{{o.init}}</div>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+                  <h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"><a href="Star.dc.html">{{o.title}}</a></h2>
+                  <span style="{{o.dueStyle}}">{{o.dueBadge}}</span>
+                </div>
+                <span style="font-size: 13px; color: #4B4F5A">{{o.kind}} · <b style="color: #B84E0B">{{o.remainText}}</b> · <span style="font-variant-numeric: tabular-nums">{{o.countText}}</span></span>
+              </div>
+            </div>
+            <div aria-hidden="true" style="height: 6px; background: #E8E9ED; border-radius: 3px; overflow: hidden">
+              <div style="{{o.barStyle}}"></div>
+            </div>
+            <div style="font-size: 14px; color: #4B4F5A">내가 고른 곳 <b style="color: #15161A">{{o.pick}}</b> · {{o.dueText}}</div>
+            <div style="display: flex; gap: 8px; align-items: center">
+              <button onClick="{{o.share}}" style="flex: 1; height: 44px; border-radius: 10px; border: 1px solid #C9CCD3; background: #FFFFFF; color: #15161A; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">친구에게 알리기</button>
+              <button onClick="{{o.cancel}}" aria-label="{{o.cancelAria}}" style="flex: none; height: 44px; padding: 0 8px; border: 0; background: transparent; font-family: inherit; font-size: 15px; color: #4B4F5A; text-decoration: underline; cursor: pointer">신청 취소</button>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showConfirmed}}" hint-placeholder-val="{{ false }}">
+      <article aria-labelledby="h-dy" style="border: 1px solid #E3E5EA; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; gap: 12px; align-items: center">
+          <div aria-hidden="true" style="flex: none; width: 64px; height: 64px; border-radius: 10px; background: #2E5E4E; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; color: #FFFFFF">윤</div>
+          <div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <div><span style="font-size: 13px; font-weight: 700; padding: 1px 8px; border-radius: 4px; background: #E3F6EA; color: #1E7A44">열려요</span></div>
+            <h2 id="h-dy" style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3"><a href="Star.dc.html">게임하는 도윤 팬미팅</a></h2>
+            <span style="font-size: 13px; color: #4B4F5A">게임 · 목표 인원이 모두 모였어요</span>
+          </div>
+        </div>
+        <div style="padding: 12px; border-radius: 10px; background: #F4F5F7; display: flex; flex-direction: column; gap: 4px; font-size: 15px">
+          <span><b>부산 서면 [장소 이름]</b></span>
+          <span style="color: #4B4F5A">2월 1일(토) [시작 시각] · 내가 고른 날짜와 같아요</span>
+        </div>
+
+        <div role="note" style="padding: 12px; border-radius: 10px; background: #FFF1D6; color: #9A5B00; display: flex; gap: 8px; align-items: flex-start; font-size: 15px; line-height: 1.5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          <span><b>[결제 기한]까지</b> 결제한 분만 자리가 확정돼요. 자동 결제는 없어요. 기한이 지나면 신청이 풀려요.</span>
+        </div>
+        <button onClick="{{payNote}}" style="height: 52px; border-radius: 10px; border: 0; background: #FF8A3D; color: #1A0E05; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">[표값]원 결제하기</button>
+        <p style="margin: 0; font-size: 13px; color: #4B4F5A; text-align: center">결제 뒤 취소·환불 규칙은 [환불 규칙]을 따라요</p>
+
+        <section aria-labelledby="h-ticket" style="margin-top: 4px; border: 2px dashed #C9CCD3; border-radius: 12px; padding: 16px; display: flex; gap: 14px; align-items: center">
+          <div aria-hidden="true" style="flex: none; width: 88px; height: 88px; border-radius: 8px; background: #F4F5F7; border: 1px solid #E3E5EA; display: flex; align-items: center; justify-content: center; color: #4B4F5A">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg>
+          </div>
+          <div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <h3 id="h-ticket" style="margin: 0; font-size: 16px; font-weight: 700">입장권 · 실명 QR</h3>
+            <span style="font-size: 14px; color: #4B4F5A">결제하면 이 자리에 입장권이 생겨요. QR은 행사 당일 [열리는 시각]에 열려요.</span>
+            <span style="font-size: 13px; color: #4B4F5A">입장할 때 신분증으로 이름을 확인해요</span>
+          </div>
+        </section>
+      </article>
+    </sc-if>
+
+    <sc-if value="{{showPast}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <sc-for list="{{past}}" as="p" hint-placeholder-count="2">
+          <article aria-label="{{p.aria}}" style="border: 1px solid #E3E5EA; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; gap: 12px; align-items: center">
+              <div aria-hidden="true" style="flex: none; width: 52px; height: 52px; border-radius: 10px; background: {{p.tint}}; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; color: #FFFFFF">{{p.init}}</div>
+              <div style="min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <div><span style="font-size: 13px; font-weight: 700; padding: 1px 8px; border-radius: 4px; background: #F1F2F4; color: #4B4F5A">다녀왔어요</span></div>
+                <h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 1.3">{{p.title}}</h2>
+                <span style="font-size: 13px; color: #4B4F5A">{{p.where}}</span>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+              <div data-picture-slot style="height: 92px; border-radius: 8px; background: #F4F5F7; border: 1px solid #E3E5EA; color: #4B4F5A; font-size: 13px; display: flex; align-items: center; justify-content: center">사진 자리</div>
+              <div data-picture-slot style="height: 92px; border-radius: 8px; background: #F4F5F7; border: 1px solid #E3E5EA; color: #4B4F5A; font-size: 13px; display: flex; align-items: center; justify-content: center">사진 자리</div>
+              <div data-picture-slot style="height: 92px; border-radius: 8px; background: #F4F5F7; border: 1px solid #E3E5EA; color: #4B4F5A; font-size: 13px; display: flex; align-items: center; justify-content: center">사진 자리</div>
+            </div>
+            <div style="display: flex; gap: 8px">
+              <button onClick="{{p.review}}" style="{{p.reviewStyle}}">{{p.reviewLabel}}</button>
+              <a href="#" aria-label="{{p.albumAria}}" style="flex: 1; height: 44px; border-radius: 10px; border: 1px solid #C9CCD3; box-sizing: border-box; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 2px">추억 앨범 <span aria-hidden="true" style="font-size: 16px">›</span></a>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <button onClick="{{toggleDemoEmpty}}" aria-pressed="{{demoPressed}}" style="height: 44px; border-radius: 10px; border: 1px dashed #C9CCD3; background: #FFFFFF; color: #4B4F5A; font-family: inherit; font-size: 13px; cursor: pointer">{{demoLabel}}</button>
+  </div>
+
+  <div aria-hidden="true" style="flex: none; height: 110px"></div>
+
+  <nav aria-label="아래 메뉴" style="position: absolute; left: 0; right: 0; bottom: 0; height: calc(76px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); border-top: 1px solid #E3E5EA; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); box-sizing: border-box">
+    <sc-for list="{{navTabs}}" as="n" hint-placeholder-count="5">
+      <a href="{{n.href}}" aria-current="{{n.current}}" style="{{n.style}}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="{{n.fill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"></path></svg>
+        <span style="font-size: 13px; line-height: 1.3">{{n.label}}</span>
+        <span aria-hidden="true" style="{{n.barStyle}}"></span>
+      </a>
+    </sc-for>
+  </nav>
+
+  <sc-if value="{{shareOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 40; background: rgba(21,22,26,0.5)">
+      <div role="dialog" aria-modal="true" aria-labelledby="h-share" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 16px 16px 0 0; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <h2 id="h-share" style="margin: 0; font-size: 18px; font-weight: 700">친구에게 알리기</h2>
+          <button onClick="{{closeShare}}" aria-label="닫기" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15161A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </div>
+        <p style="margin: 0; font-size: 15px; color: #4B4F5A">{{shareText}}</p>
+        <label style="display: flex; align-items: center; height: 48px; padding: 0 12px; background: #F4F5F7; border: 1px solid #E3E5EA; border-radius: 10px">
+          <input readonly aria-label="공유 링크" value="[공유 링크]" style="flex: 1; min-width: 0; border: 0; background: transparent; font-family: inherit; font-size: 15px; color: #15161A" />
+        </label>
+        <button onClick="{{copyLink}}" style="height: 52px; border-radius: 10px; border: 0; background: #FF8A3D; color: #1A0E05; font-family: inherit; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a1 1 0 011-1h10"></path></svg>
+          {{copyLabel}}
+        </button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{confirmOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 40; background: rgba(21,22,26,0.5)">
+      <div role="alertdialog" aria-modal="true" aria-labelledby="h-cancel" aria-describedby="p-cancel" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 16px 16px 0 0; padding: 24px 16px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px">
+        <h2 id="h-cancel" style="margin: 0; font-size: 18px; font-weight: 700">{{confirmTitle}}</h2>
+        <p id="p-cancel" style="margin: 0 0 6px; font-size: 15px; color: #4B4F5A">모인 인원에서 1명 빠져요</p>
+        <button onClick="{{keepJoin}}" style="height: 52px; border-radius: 10px; border: 0; background: #FF8A3D; color: #1A0E05; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">계속 신청하기</button>
+        <button onClick="{{doCancel}}" style="height: 48px; border: 0; background: transparent; font-family: inherit; font-size: 15px; font-weight: 500; color: #4B4F5A; cursor: pointer">취소하기</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1320}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      tab: 0, lang: 'ko', liveMsg: '',
+      cancelled: [], cancelTarget: '',
+      shareTarget: '', copied: false,
+      reviewed: [], demoEmpty: false
+    };
+  }
+  renderVals() {
+    const st = this.state;
+    const ko = st.lang === 'ko';
+    const isGone = (id) => st.cancelled.indexOf(id) >= 0;
+
+    const warnBadge = 'font-size: 13px; font-weight: 700; padding: 1px 8px; border-radius: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; ';
+    const dueBadgeStyle = (d) => warnBadge + (d <= 3 ? 'background: #FFF1D6; color: #9A5B00' : 'background: #F4F5F7; color: #4B4F5A');
+
+    const titles = {
+      haru: '하루의 첫 팬미팅',
+      jangmi: '트로트 장미 팬미팅',
+      sua: '캠핑 수아 팬미팅'
+    };
+
+    const haruGoal = 300;
+    const haruCount = 270;
+    const haruDays = 3;
+    const haruOn = !isGone('haru');
+    const haruRemain = haruGoal - haruCount;
+
+    const askCancel = (id) => () => this.setState({ cancelTarget: id });
+    const openShare = (id) => () => this.setState({ shareTarget: id, copied: false });
+
+    const otherDefs = [
+      { id: 'jangmi', init: '', tint: '#7A2E3B url(photos/trot_rose.jpg) center 18%/cover', kind: '가수', now: 186, goal: 200, due: 4, dueDate: '1월 16일(목) 23:59 마감', pick: '부산 서면 · 2월 8일(토)' },
+      { id: 'sua', init: '', tint: '#4E6B2E url(photos/camp_sua.jpg) center 18%/cover', kind: '캠핑', now: 47, goal: 100, due: 14, dueDate: '1월 27일(월) 23:59 마감', pick: '경기 가평 · 3월 1일(토)' }
+    ];
+    const others = otherDefs.filter((o) => !isGone(o.id)).map((o) => {
+      const pct = Math.round(o.now / o.goal * 100);
+      const remain = o.goal - o.now;
+      return {
+        title: titles[o.id], init: o.init, tint: o.tint, kind: o.kind,
+        remainText: remain + '명 남음',
+        countText: o.now + ' / ' + o.goal + '명',
+        dueBadge: 'D-' + o.due,
+        dueStyle: dueBadgeStyle(o.due),
+        dueText: o.dueDate,
+        pick: o.pick,
+        barStyle: 'height: 6px; border-radius: 3px; width: ' + pct + '%; background: ' + (pct >= 80 ? '#FF8A3D' : '#9A9EA8'),
+        aria: titles[o.id] + ', ' + o.kind + ', ' + o.goal + '명 중 ' + o.now + '명 모임, ' + remain + '명 남음, D-' + o.due,
+        cancelAria: titles[o.id] + ' 신청 취소',
+        share: openShare(o.id),
+        cancel: askCancel(o.id)
+      };
+    });
+    const ongoingCount = (haruOn ? 1 : 0) + others.length;
+
+    const pastDefs = [
+      { id: 'seoyun', init: '', tint: '#2E4A7A url(photos/ballad_seoyun.jpg) center 18%/cover', title: '발라드 서윤 팬미팅', where: '가수 · 대전 둔산 · 11월 30일(토)' },
+      { id: 'rio', init: '', tint: '#5A2E7A url(photos/dance_rio.jpg) center 18%/cover', title: '댄스 리오 팬미팅', where: '인플루언서 · 서울 홍대 · 10월 12일(토)' }
+    ];
+    const past = pastDefs.map((p) => {
+      const done = st.reviewed.indexOf(p.id) >= 0;
+      return {
+        init: p.init, tint: p.tint, title: p.title, where: p.where,
+        aria: p.title + ', 다녀왔어요, ' + p.where,
+        albumAria: p.title + ' 추억 앨범 보기',
+        reviewLabel: done ? '후기 남겼어요' : '후기 남기기',
+        reviewStyle: 'flex: 1; height: 44px; border-radius: 10px; box-sizing: border-box; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; border: 1px solid ' + (done ? '#E3E5EA' : '#15161A') + '; background: ' + (done ? '#F4F5F7' : '#15161A') + '; color: ' + (done ? '#4B4F5A' : '#FFFFFF'),
+        review: () => {
+          if (done) return;
+          this.setState({ reviewed: st.reviewed.concat([p.id]), liveMsg: p.title + ' 후기를 남겼어요' });
+        }
+      };
+    });
+
+    const confirmedCount = 1;
+    const counts = [ongoingCount, confirmedCount, past.length];
+    const demo = st.demoEmpty;
+    const tabLabels = ['진행 중', '열려요 확정', '지난 팬미팅'];
+    const tabs = tabLabels.map((label, i) => {
+      const on = st.tab === i;
+      return {
+        id: 'tab-' + i,
+        label,
+        count: demo ? 0 : counts[i],
+        selected: on ? 'true' : 'false',
+        select: () => this.setState({ tab: i }),
+        barStyle: 'display: block; width: 100%; height: 3px; border-radius: 2px; background: ' + (on ? '#FF8A3D' : 'transparent'),
+        style: 'min-height: 48px; padding: 8px 0 0; border: 0; background: transparent; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; color: ' + (on ? '#15161A' : '#4B4F5A') + '; font-weight: ' + (on ? '700' : '400')
+      };
+    });
+
+    const curCount = demo ? 0 : counts[st.tab];
+    const hasItems = curCount > 0;
+    const emptyTexts = [
+      '만나고 싶은 스타를 골라 만나고 싶어요를 눌러 보세요',
+      '목표 인원이 모여 열리는 팬미팅이 여기에 보여요',
+      '다녀온 팬미팅의 후기와 추억 앨범이 여기에 모여요'
+    ];
+
+    const navDefs = [
+      ['홈', 'Main.dc.html', 'M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-7h-6v7H4a1 1 0 01-1-1z'],
+      ['지도', 'Map.dc.html', 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14'],
+      ['내 신청', 'MyJoin.dc.html', 'M3 7h18v4a2 2 0 000 4v4H3v-4a2 2 0 000-4zM9 7v12'],
+      ['찜', '#', 'M12 20s-7-4.4-9-8.8C1.8 8.2 3.8 5 7 5c2 0 3.2 1 4 2.3h2C13.8 6 15 5 17 5c3.2 0 5.2 3.2 4 6.2C19 15.6 12 20 12 20z'],
+      ['내 정보', '#', 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0']
+    ];
+    const navTabs = navDefs.map(([label, href, icon], i) => {
+      const cur = i === 2;
+      return {
+        label, href, icon,
+        current: cur ? 'page' : 'false',
+        fill: cur ? 'currentColor' : 'none',
+        barStyle: 'display: block; width: 24px; height: 2px; border-radius: 1px; background: ' + (cur ? '#FF8A3D' : 'transparent'),
+        style: 'display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 44px; color: ' + (cur ? '#B84E0B' : '#4B4F5A') + '; font-weight: ' + (cur ? '700' : '400')
+      };
+    });
+
+    const shareTexts = {
+      haru: '하루의 첫 팬미팅, 앞으로 ' + haruRemain + '명만 모이면 열려요. 같이 만나요!',
+      jangmi: '트로트 장미 팬미팅, 앞으로 14명만 모이면 열려요. 같이 만나요!',
+      sua: '캠핑 수아 팬미팅, 앞으로 53명만 모이면 열려요. 같이 만나요!'
+    };
+    const target = st.cancelTarget;
+
+    return {
+      liveMsg: st.liveMsg,
+      langLabel: ko ? '한국어' : 'English',
+      langAria: ko ? '언어 바꾸기, 지금 한국어' : '언어 바꾸기, 지금 English',
+      toggleLang: () => this.setState({ lang: ko ? 'en' : 'ko' }),
+
+      tabs,
+      panelLabel: 'tab-' + st.tab,
+      showEmpty: !hasItems,
+      emptyText: emptyTexts[st.tab],
+      showOngoing: st.tab === 0 && hasItems,
+      showConfirmed: st.tab === 1 && hasItems,
+      showPast: st.tab === 2 && hasItems,
+
+      haruOn,
+      haruGoal, haruCount, haruRemain,
+      haruPct: Math.round(haruCount / haruGoal * 100),
+      haruValueText: haruGoal + '명 중 ' + haruCount + '명, 마감 ' + haruDays + '일 남음',
+      haruDueBadgeStyle: dueBadgeStyle(haruDays),
+      haruDueText: (haruDays * 24 < 24) ? '오늘 23:59 마감' : 'D-' + haruDays + ' · 1월 15일(수) 23:59 마감',
+      haruDueStyle: 'display: inline-flex; align-items: center; gap: 4px; font-size: 13px; padding: 2px 8px; border-radius: 4px; font-variant-numeric: tabular-nums; ' + (haruDays <= 3 ? 'background: #FFF1D6; color: #9A5B00; font-weight: 700' : 'background: #F4F5F7; color: #4B4F5A; font-weight: 400'),
+      haruShare: openShare('haru'),
+      haruCancel: askCancel('haru'),
+      others,
+
+      payNote: () => this.setState({ liveMsg: '결제 화면은 다음 차수 시안에서 이어져요' }),
+      past,
+
+      demoPressed: demo ? 'true' : 'false',
+      demoLabel: demo ? '시안 보기: 신청 있는 화면으로 돌아가기' : '시안 보기: 신청이 없을 때 화면',
+      toggleDemoEmpty: () => this.setState({ demoEmpty: !demo }),
+
+      navTabs,
+
+      shareOpen: st.shareTarget !== '',
+      shareText: shareTexts[st.shareTarget] || '',
+      copyLabel: st.copied ? '복사했어요' : '링크 복사',
+      copyLink: () => this.setState({ copied: true, liveMsg: '링크를 복사했어요' }),
+      closeShare: () => this.setState({ shareTarget: '', copied: false }),
+
+      confirmOpen: target !== '',
+      confirmTitle: (titles[target] || '이 팬미팅') + ' 신청을 취소할까요?',
+      keepJoin: () => this.setState({ cancelTarget: '' }),
+      doCancel: () => this.setState({
+        cancelled: st.cancelled.concat([target]),
+        cancelTarget: '',
+        liveMsg: (titles[target] || '') + ' 신청을 취소했어요'
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

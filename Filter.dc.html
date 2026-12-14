@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>스타 고르기 필터</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+html{scroll-padding-bottom:120px}
+body{margin:0;background:#FFFFFF}
+a{color:inherit;text-decoration:none}
+a:focus-visible, button:focus-visible, input:focus-visible{outline:3px solid #1D5FD1;outline-offset:2px}
+label:focus-within{border-color:#1D5FD1 !important;box-shadow:0 0 0 3px rgba(29,95,209,0.20)}
+input::placeholder{color:#6B6F7A}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1660px; overflow: hidden; background: #FFFFFF; color: #15161A; font-family: 'Noto Sans KR', system-ui, sans-serif; line-height: 1.5; display: flex; flex-direction: column">
+
+  <header style="position: relative; display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 8px 0 4px; background: rgba(255,255,255,0.96); border-bottom: 1px solid #E3E5EA">
+    <a href="Main.dc.html" aria-label="적용하지 않고 닫기" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15161A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+    <h1 style="position: absolute; left: 50%; transform: translateX(-50%); margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3">필터</h1>
+    <button onClick="{{toggleLang}}" aria-label="{{langAria}}" style="height: 44px; min-width: 44px; padding: 0 12px; display: flex; align-items: center; gap: 6px; border: 1px solid #E3E5EA; border-radius: 22px; background: #FFFFFF; color: #15161A; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15161A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"></path></svg>
+      <span>{{langLabel}}</span>
+    </button>
+  </header>
+
+  <div style="padding: 12px 16px 0">
+    <label style="height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #F4F5F7; border: 1px solid #E3E5EA; border-radius: 10px; box-sizing: border-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B4F5A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">스타 찾기</span>
+      <input type="search" placeholder="스타·멤버·팬덤 이름으로 찾기" style="flex: 1; min-width: 0; height: 40px; border: 0; background: transparent; color: #15161A; font-family: inherit; font-size: 15px">
+    </label>
+  </div>
+
+  <div style="padding: 20px 16px 170px; display: flex; flex-direction: column; gap: 24px">
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="8">
+      <sc-if value="{{g.isGroup}}" hint-placeholder-val="{{ true }}">
+        <fieldset style="border: 0; margin: 0; padding: 0; min-width: 0">
+          <legend style="padding: 0; margin-bottom: 12px; font-size: 18px; font-weight: 700; line-height: 1.3">{{g.title}} <span style="font-size: 13px; font-weight: 400; color: #4B4F5A">{{g.hint}}</span></legend>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{g.options}}" as="o" hint-placeholder-count="5">
+              <button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}">{{o.label}}</button>
+            </sc-for>
+          </div>
+        </fieldset>
+      </sc-if>
+      <sc-if value="{{g.isHint}}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; padding: 12px 14px; background: #F4F5F7; border: 1px solid #E3E5EA; border-radius: 10px; font-size: 15px; color: #4B4F5A">분야를 고르면 장르를 더 고를 수 있어요</p>
+      </sc-if>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); border-top: 1px solid #E3E5EA; display: flex; flex-direction: column; gap: 10px">
+    <div role="status" aria-live="polite">
+      <sc-if value="{{hasResult}}" hint-placeholder-val="{{ true }}">
+        <div style="font-size: 15px; color: #4B4F5A; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{summary}}</div>
+      </sc-if>
+      <sc-if value="{{noResult}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+          <span style="font-size: 15px; font-weight: 700; color: #15161A">조건을 하나 빼 보세요:</span>
+          <sc-for list="{{dropChips}}" as="d" hint-placeholder-count="2">
+            <button onClick="{{d.remove}}" aria-label="{{d.aria}}" style="height: 44px; padding: 0 12px 0 14px; display: flex; align-items: center; gap: 6px; border: 1px solid #C9CCD3; border-radius: 22px; background: #FFFFFF; color: #15161A; font-family: inherit; font-size: 15px; cursor: pointer">
+              <span>{{d.label}}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4B4F5A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button onClick="{{reset}}" aria-label="필터 초기화" style="flex: 0 0 96px; width: 96px; height: 52px; border: 1px solid #C9CCD3; border-radius: 10px; background: #FFFFFF; color: #15161A; font-family: inherit; font-size: 17px; font-weight: 500; cursor: pointer">초기화</button>
+      <sc-if value="{{hasResult}}" hint-placeholder-val="{{ true }}">
+        <a href="Main.dc.html" style="flex: 1; height: 52px; border-radius: 10px; background: #FF8A3D; color: #1A0E05; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums">스타 {{resultCount}}명 보기</a>
+      </sc-if>
+      <sc-if value="{{noResult}}" hint-placeholder-val="{{ false }}">
+        <button disabled="disabled" aria-disabled="true" style="flex: 1; height: 52px; border: 0; border-radius: 10px; background: #E8E9ED; color: #4B4F5A; font-family: inherit; font-size: 17px; font-weight: 700; cursor: not-allowed">맞는 스타가 없어요</button>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1660}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const sel = { region: [], status: [], kind: [], genre: [], content: [], gender: [], unit: [], age: [], format: [] };
+    const order = [];
+    try {
+      if (/[?&]near=1/.test(window.location.search)) { sel.region = ['내 주변']; order.push('region'); }
+      const km = window.location.search.match(/[?&]kind=([^&]+)/);
+      if (km) { sel.kind = [decodeURIComponent(km[1])]; order.push('kind'); }
+    } catch (e) {}
+    this.state = { sel: sel, order: order, lang: 'ko' };
+  }
+  renderVals() {
+    const sel = this.state.sel;
+    const order = this.state.order;
+    const kind = sel.kind[0] || '';
+    const showGenre = kind === '아이돌' || kind === '가수';
+    const showContent = kind === '유튜버' || kind === '인플루언서';
+    const one = '하나만 골라요';
+    const defs = [
+      ['region', '지역', one, ['내 주변', '서울', '경기·인천', '부산·경남', '대구·경북', '광주·전라', '대전·충청', '온라인']],
+      ['status', '모집 상태', one, ['곧 열려요(80%↑)', '모집 중', '열림 확정']],
+      ['kind', '분야', one, ['아이돌', '가수', '배우', 'K드라마', 'K뷰티', 'K푸드', '유튜버', '인플루언서', '스트리머', '운동선수', '개그맨']],
+      ['genre', '노래 장르', one, ['트로트', '발라드', 'K팝', '댄스', 'OST', '인디·밴드', '힙합', 'R&B', '록']],
+      ['content', '콘텐츠 분야', one, ['먹방', '뷰티', '게임', '운동·요가', '여행', '요리', '브이로그', '코미디', '캠핑']],
+      ['gender', '성별', '안 고르면 전체', ['남성', '여성', '혼성']],
+      ['unit', '구성', one, ['솔로', '그룹', '2~3명 팀']],
+      ['age', '데뷔·활동', one, ['신인', '1~5년차', '5년차 이상', '레전드']],
+      ['format', '만나는 방식', one, ['오프라인', '온라인 생중계', '1:1 영상통화', '팬 투어']]
+    ];
+    const titleOf = {};
+    defs.forEach((d) => { titleOf[d[0]] = d[1]; });
+
+    const apply = (nextSel, nextOrder) => {
+      const k = nextSel.kind[0] || '';
+      if (!(k === '아이돌' || k === '가수')) nextSel.genre = [];
+      if (!(k === '유튜버' || k === '인플루언서')) nextSel.content = [];
+      const cleaned = nextOrder.filter((key) => (nextSel[key] || []).length > 0);
+      this.setState({ sel: nextSel, order: cleaned });
+    };
+    const pickOne = (key, label) => {
+      const cur = sel[key] || [];
+      const nextSel = Object.assign({}, sel);
+      nextSel[key] = cur.includes(label) ? [] : [label];
+      const nextOrder = order.filter((x) => x !== key);
+      if (nextSel[key].length) nextOrder.push(key);
+      apply(nextSel, nextOrder);
+    };
+    const clearKey = (key) => {
+      const nextSel = Object.assign({}, sel);
+      nextSel[key] = [];
+      apply(nextSel, order.filter((x) => x !== key));
+    };
+
+    const chipStyle = (on) => 'height: 44px; padding: 0 16px; border-radius: 22px; font-family: inherit; font-size: 15px; cursor: pointer; border: 1px solid ' + (on ? '#15161A' : '#C9CCD3') + '; background: ' + (on ? '#15161A' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#15161A') + '; font-weight: ' + (on ? '700' : '400');
+
+    const groups = [];
+    defs.forEach(([key, title, hint, opts]) => {
+      if (key === 'genre' && !showGenre) return;
+      if (key === 'content' && !showContent) return;
+      groups.push({
+        isGroup: true, isHint: false, title: title, hint: hint,
+        options: opts.map((label) => {
+          const on = (sel[key] || []).includes(label);
+          return { label: label, on: on ? 'true' : 'false', pick: () => pickOne(key, label), style: chipStyle(on) };
+        })
+      });
+      if (key === 'kind' && !showGenre && !showContent) {
+        groups.push({ isGroup: false, isHint: true, title: '', hint: '', options: [] });
+      }
+    });
+
+    const pickedKeys = order.filter((key) => (sel[key] || []).length > 0);
+    const picked = pickedKeys.map((key) => sel[key][0]);
+    const steps = [420, 128, 46, 17, 6, 2, 1, 0];
+    let resultCount = steps[Math.min(picked.length, steps.length - 1)];
+    const region = sel.region[0] || '';
+    const format = sel.format[0] || '';
+    if (region === '온라인' && (format === '오프라인' || format === '팬 투어')) resultCount = 0;
+    if (format === '온라인 생중계' && region !== '' && region !== '온라인') resultCount = 0;
+    const noResult = resultCount === 0;
+
+    const dropChips = pickedKeys.slice(-2).map((key) => ({
+      label: sel[key][0],
+      aria: titleOf[key] + ' ' + sel[key][0] + ' 조건 빼기',
+      remove: () => clearKey(key)
+    }));
+
+    const lang = this.state.lang;
+    return {
+      groups: groups,
+      resultCount: resultCount,
+      hasResult: !noResult,
+      noResult: noResult,
+      dropChips: dropChips,
+      summary: picked.length ? '고른 조건 ' + picked.length + '개: ' + picked.join(' · ') : '조건을 고르지 않았어요. 모든 스타를 보여 드려요.',
+      reset: () => this.setState({ sel: { region: [], status: [], kind: [], genre: [], content: [], gender: [], unit: [], age: [], format: [] }, order: [] }),
+      langLabel: lang === 'ko' ? '한국어' : 'English',
+      langAria: lang === 'ko' ? '언어 바꾸기, 지금 한국어' : '언어 바꾸기, 지금 English',
+      toggleLang: () => this.setState({ lang: lang === 'ko' ? 'en' : 'ko' })
+    };
+  }
+}
+</script>
+</body>
+</html>

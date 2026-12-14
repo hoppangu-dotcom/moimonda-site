@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>모이면온다 상태 화면 모음</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+html{scroll-padding-bottom:120px}
+body{margin:0;background:#FFFFFF}
+a{color:inherit;text-decoration:none}
+a:focus-visible, button:focus-visible, input:focus-visible{outline:3px solid #1D5FD1;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sk{background:linear-gradient(90deg,#ECEDF0 0%,#F7F8FA 40%,#ECEDF0 80%);background-size:300% 100%;animation:sk-shine 1.4s ease-in-out infinite}
+@keyframes sk-shine{0%{background-position:100% 0}100%{background-position:0 0}}
+@media (prefers-reduced-motion: reduce){.sk{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1230px; overflow: hidden; background: #FFFFFF; color: #15161A; font-family: 'Noto Sans KR', system-ui, sans-serif; line-height: 1.5; display: flex; flex-direction: column">
+
+  <span class="sr" role="status" aria-live="polite">{{liveMsg}}</span>
+
+  <header style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 8px 6px 4px; background: rgba(255,255,255,0.96); border-bottom: 1px solid #E3E5EA">
+    <div style="display: flex; align-items: center; gap: 2px; min-width: 0">
+      <a href="Main.dc.html" aria-label="뒤로, 첫 화면" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #15161A">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <h1 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3; white-space: nowrap">상태 화면 모음</h1>
+    </div>
+    <button onClick="{{toggleLang}}" aria-label="{{langAria}}" style="min-width: 44px; height: 44px; padding: 0 10px; border: 1px solid #E3E5EA; border-radius: 22px; background: #FFFFFF; color: #15161A; font-family: inherit; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 4px; cursor: pointer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"></path></svg>
+      <span>{{langLabel}}</span>
+    </button>
+  </header>
+
+  <p style="flex: none; margin: 12px 16px 0; padding: 8px 12px; border-radius: 8px; background: #F4F5F7; font-size: 13px; line-height: 1.5; color: #4B4F5A">이 화면은 디자인 검토용이에요. 실제 앱에서는 상황에 맞는 화면 하나만 보여요.</p>
+
+  <section aria-labelledby="h-pick" style="flex: none; padding: 16px 16px 0; display: flex; flex-direction: column; gap: 8px">
+    <h2 id="h-pick" style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3">상태 고르기</h2>
+    <div role="group" aria-labelledby="h-pick" style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+        <button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="{{c.style}}">{{c.label}}</button>
+      </sc-for>
+    </div>
+  </section>
+
+  <div style="flex: none; padding: 16px 16px 8px; display: flex; align-items: center; justify-content: space-between">
+    <span style="font-size: 13px; color: #4B4F5A">미리보기 · 휴대폰 화면</span>
+    <span style="font-size: 13px; font-weight: 700; color: #15161A">{{viewName}}</span>
+  </div>
+
+  <section aria-label="{{frameAria}}" style="flex: none; position: relative; margin: 0 16px; height: 770px; border: 1px solid #E3E5EA; border-radius: 20px; overflow: hidden; background: #FFFFFF; box-sizing: border-box">
+
+    <sc-if value="{{isDone}}" hint-placeholder-val="{{ true }}">
+      <div style="height: 100%; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+          <div aria-hidden="true" style="width: 56px; height: 56px; border-radius: 28px; background: #E3F6EA; display: flex; align-items: center; justify-content: center">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1E7A44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l5-14 9 9-14 5z"></path><path d="M14 4l1 2M19 5l-2 2M20 10l-2-1M11 3v1"></path></svg>
+          </div>
+          <span style="background: #E3F6EA; color: #1E7A44; font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 4px">열려요</span>
+          <h2 style="margin: 0; font-size: 26px; font-weight: 900; line-height: 1.25; letter-spacing: -0.5px">300명이 모였어요!<br>하루가 만나러 와요</h2>
+          <p style="margin: 0; font-size: 15px; color: #4B4F5A; line-height: 1.5">함께 모여 주셔서 하루의 첫 팬미팅이 열려요.</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: #4B4F5A; font-variant-numeric: tabular-nums">
+            <span>만나고 싶어요</span>
+            <span style="font-weight: 700; color: #B84E0B">300 / 300명</span>
+          </div>
+          <div role="progressbar" aria-label="모인 인원" aria-valuemin="0" aria-valuemax="300" aria-valuenow="300" aria-valuetext="300명 중 300명, 다 모였어요" style="height: 8px; background: #E8E9ED; border-radius: 4px; overflow: hidden">
+            <div style="height: 8px; width: 100%; background: #FF8A3D; border-radius: 4px"></div>
+          </div>
+        </div>
+
+        <dl style="margin: 0; padding: 4px 16px; background: #F4F5F7; border: 1px solid #E3E5EA; border-radius: 12px; display: flex; flex-direction: column">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E3E5EA">
+            <dt style="flex: none; width: 56px; font-size: 13px; color: #4B4F5A">장소</dt>
+            <dd style="margin: 0; font-size: 15px; font-weight: 700; line-height: 1.4">서울 강남 <span style="font-weight: 400; color: #4B4F5A">· [상세 장소]</span></dd>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0">
+            <dt style="flex: none; width: 56px; font-size: 13px; color: #4B4F5A">날짜</dt>
+            <dd style="margin: 0; font-size: 15px; font-weight: 700; line-height: 1.4">1월 18일(토) <span style="font-weight: 400; color: #4B4F5A">· [시작 시간]</span></dd>
+          </div>
+        </dl>
+
+        <div style="padding: 12px 16px; border-radius: 12px; border: 1px solid #E3E5EA; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 15px; font-weight: 700; line-height: 1.4">[결제 기한] 안에 [표값]원을 결제하면 자리가 확정돼요</span>
+          <span style="display: flex; align-items: center; gap: 4px; font-size: 13px; color: #4B4F5A">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E7A44" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            자동 결제 없음 · 직접 결제한 분만 확정돼요
+          </span>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: auto">
+          <button onClick="{{pay}}" style="height: 52px; border-radius: 10px; border: 0; background: #FF8A3D; color: #1A0E05; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">{{payLabel}}</button>
+          <button onClick="{{copyLink}}" style="height: 48px; border-radius: 10px; border: 1px solid #C9CCD3; background: #FFFFFF; color: #15161A; font-family: inherit; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"></path></svg>
+            {{shareLabel}}
+          </button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isCancel}}" hint-placeholder-val="{{ false }}">
+      <div style="height: 100%; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+          <div aria-hidden="true" style="width: 56px; height: 56px; border-radius: 28px; background: #F4F5F7; display: flex; align-items: center; justify-content: center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4B4F5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0113 0"></path><path d="M16 4.5a3.5 3.5 0 010 7M18 14a6.5 6.5 0 013.5 6"></path></svg>
+          </div>
+          <h2 style="margin: 0; font-size: 26px; font-weight: 900; line-height: 1.25; letter-spacing: -0.5px">이번에는 284명이 모였어요</h2>
+          <p style="margin: 0; font-size: 15px; color: #4B4F5A; line-height: 1.5">목표 300명에 16명이 모자라 이번 팬미팅은 자동으로 취소됐어요. 함께 기다려 주셔서 고마워요.</p>
+        </div>
+
+        <div role="progressbar" aria-label="모인 인원" aria-valuemin="0" aria-valuemax="300" aria-valuenow="284" aria-valuetext="300명 중 284명" style="height: 8px; background: #E8E9ED; border-radius: 4px; overflow: hidden">
+          <div style="height: 8px; width: 95%; background: #9A9EA8; border-radius: 4px"></div>
+        </div>
+
+        <div style="padding: 12px 16px; border-radius: 12px; background: #F4F5F7; border: 1px solid #E3E5EA; display: flex; align-items: center; gap: 10px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E7A44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
+          <div style="display: flex; flex-direction: column">
+            <span style="font-size: 15px; font-weight: 700; line-height: 1.4">낸 돈 없음 · 자동 취소</span>
+            <span style="font-size: 13px; color: #4B4F5A; line-height: 1.4">따로 하실 일은 없어요</span>
+          </div>
+        </div>
+
+        <button onClick="{{toggleNotify}}" aria-pressed="{{notifyPressed}}" style="{{notifyStyle}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="{{notifyFill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.8C1.8 8.2 3.8 5 7 5c2 0 3.2 1 4 2.3h2C13.8 6 15 5 17 5c3.2 0 5.2 3.2 4 6.2C19 15.6 12 20 12 20z"></path></svg>
+          {{notifyLabel}}
+        </button>
+        <p style="margin: -8px 0 0; font-size: 13px; color: #4B4F5A; text-align: center">하루를 찜해 두면 새 팬미팅이 열릴 때 알려 드려요</p>
+
+        <section aria-labelledby="h-like" style="display: flex; flex-direction: column; gap: 8px">
+          <h3 id="h-like" style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3">비슷한 스타</h3>
+          <div style="display: flex; gap: 10px">
+            <sc-for list="{{similar}}" as="s" hint-placeholder-count="3">
+              <a href="Star.dc.html" aria-label="{{s.aria}}" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+                <div aria-hidden="true" style="position: relative; height: 120px; border-radius: 8px; background: {{s.tint}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
+                  <span style="font-size: 36px; font-weight: 900; color: rgba(255,255,255,0.9)">{{s.init}}</span>
+                  <span style="{{s.tagStyle}}">{{s.tag}}</span>
+                  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #E8E9ED">
+                    <div style="{{s.barStyle}}"></div>
+                  </div>
+                </div>
+                <span style="font-size: 15px; font-weight: 700; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{s.name}}</span>
+                <span style="font-size: 13px; color: #4B4F5A; line-height: 1.3; white-space: nowrap">{{s.kind}} · <span style="color: #B84E0B; font-weight: 700">{{s.remain}}명 남음</span></span>
+              </a>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+      <div aria-busy="true" style="height: 100%; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px">
+        <span class="sr">불러오는 중이에요</span>
+        <div aria-hidden="true" style="display: flex; gap: 8px">
+          <div class="sk" style="width: 72px; height: 44px; border-radius: 22px"></div>
+          <div class="sk" style="width: 64px; height: 44px; border-radius: 22px"></div>
+          <div class="sk" style="width: 80px; height: 44px; border-radius: 22px"></div>
+          <div class="sk" style="width: 64px; height: 44px; border-radius: 22px"></div>
+        </div>
+        <div aria-hidden="true" class="sk" style="height: 160px; border-radius: 12px"></div>
+        <div aria-hidden="true" style="display: flex; flex-direction: column; gap: 8px">
+          <div class="sk" style="width: 70%; height: 18px; border-radius: 4px"></div>
+          <div class="sk" style="height: 8px; border-radius: 4px"></div>
+          <div class="sk" style="height: 52px; border-radius: 8px"></div>
+        </div>
+        <sc-for list="{{skRows}}" as="r" hint-placeholder-count="2">
+          <div aria-hidden="true" style="display: flex; flex-direction: column; gap: 10px">
+            <div class="sk" style="width: 46%; height: 18px; border-radius: 4px"></div>
+            <div style="display: flex; gap: 10px">
+              <sc-for list="{{r.cards}}" as="k" hint-placeholder-count="3">
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+                  <div class="sk" style="height: 120px; border-radius: 8px"></div>
+                  <div class="sk" style="width: 80%; height: 14px; border-radius: 4px"></div>
+                  <div class="sk" style="width: 55%; height: 12px; border-radius: 4px"></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+      <div style="height: 100%; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center">
+        <div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 32px; background: #F4F5F7; display: flex; align-items: center; justify-content: center">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B4F5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0120 0"></path><path d="M5.5 12.4a10 10 0 0113 0"></path><path d="M9 16a5 5 0 016 0"></path><circle cx="12" cy="19.5" r="0.8"></circle><path d="M3 3l18 18"></path></svg>
+        </div>
+        <h2 style="margin: 0; font-size: 26px; font-weight: 900; line-height: 1.25; letter-spacing: -0.5px">연결이 잠깐 끊겼어요</h2>
+        <p style="margin: 0; font-size: 15px; color: #4B4F5A; line-height: 1.5">와이파이나 데이터 연결을 확인한 뒤<br>다시 시도해 주세요.</p>
+        <button onClick="{{retry}}" style="margin-top: 8px; width: 100%; height: 52px; border-radius: 10px; border: 0; background: #FF8A3D; color: #1A0E05; font-family: inherit; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7"></path><path d="M20 4v7h-7"></path></svg>
+          다시 시도
+        </button>
+        <a href="Main.dc.html" style="min-height: 44px; display: flex; align-items: center; font-size: 15px; color: #4B4F5A; text-decoration: underline">첫 화면으로</a>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isNoLoc}}" hint-placeholder-val="{{ false }}">
+      <div style="height: 100%; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center">
+        <div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 32px; background: #F4F5F7; display: flex; align-items: center; justify-content: center">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B4F5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+        </div>
+        <h2 style="margin: 0; font-size: 26px; font-weight: 900; line-height: 1.25; letter-spacing: -0.5px">'내 주변'을 쓰려면<br>위치 동의가 필요해요</h2>
+        <p style="margin: 0; font-size: 15px; color: #4B4F5A; line-height: 1.5">가까운 곳에서 열리는 팬미팅을 찾을 때만 위치를 써요. 동의하지 않아도 지역을 직접 골라 볼 수 있어요.</p>
+        <button onClick="{{agreeLoc}}" style="margin-top: 8px; width: 100%; height: 52px; border-radius: 10px; border: 0; background: #FF8A3D; color: #1A0E05; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">{{agreeLabel}}</button>
+        <a href="Filter.dc.html" style="width: 100%; height: 48px; box-sizing: border-box; border-radius: 10px; border: 1px solid #C9CCD3; background: #FFFFFF; color: #15161A; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center">지역 직접 고르기</a>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isNoResult}}" hint-placeholder-val="{{ false }}">
+      <div style="height: 100%; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+        <div role="search" style="height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 22px; background: #F4F5F7; border: 1px solid #E3E5EA; display: flex; align-items: center; gap: 8px; font-size: 15px; color: #15161A">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B4F5A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <span>[검색어]</span>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 8px; text-align: center">
+          <div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 32px; background: #F4F5F7; display: flex; align-items: center; justify-content: center">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B4F5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path><path d="M8.5 11h5"></path></svg>
+          </div>
+          <h2 style="margin: 0; font-size: 22px; font-weight: 900; line-height: 1.3; letter-spacing: -0.5px">"[검색어]"는 아직 없어요</h2>
+          <p style="margin: 0; font-size: 15px; color: #4B4F5A; line-height: 1.5">요청하면 같은 팬이 모일 때 스타에게 전해요.</p>
+          <button onClick="{{toggleRequest}}" aria-pressed="{{requestPressed}}" style="{{requestStyle}}">{{requestLabel}}</button>
+          <a href="Main.dc.html" style="min-height: 44px; display: flex; align-items: center; font-size: 15px; color: #4B4F5A; text-decoration: underline">다른 스타 둘러보기</a>
+        </div>
+      </div>
+    </sc-if>
+  </section>
+
+  <div aria-hidden="true" style="flex: none; height: 96px"></div>
+
+  <nav aria-label="아래 메뉴" style="position: absolute; left: 0; right: 0; bottom: 0; height: calc(76px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); border-top: 1px solid #E3E5EA; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); box-sizing: border-box">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+      <a href="{{t.href}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 44px; color: #4B4F5A; font-weight: 400">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+        <span style="font-size: 13px; line-height: 1.3">{{t.label}}</span>
+        <span aria-hidden="true" style="display: block; width: 24px; height: 2px"></span>
+      </a>
+    </sc-for>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1230}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'done', lang: 'ko', paid: false, copied: false, notify: false, requested: false, agreed: false, liveMsg: '' };
+  }
+  renderVals() {
+    const st = this.state;
+    const defs = [
+      ['done', '열림 확정'],
+      ['cancel', '자동 취소'],
+      ['loading', '불러오는 중'],
+      ['error', '연결 오류'],
+      ['noloc', '위치 권한 없음'],
+      ['noresult', '검색 결과 없음']
+    ];
+    const chips = defs.map(([key, label]) => {
+      const on = st.view === key;
+      return {
+        label,
+        pressed: on ? 'true' : 'false',
+        pick: () => this.setState({ view: key, liveMsg: label + ' 화면을 보여 드려요' }),
+        style: 'flex: none; height: 44px; padding: 0 14px; border-radius: 22px; box-sizing: border-box; font-family: inherit; font-size: 15px; cursor: pointer; white-space: nowrap; border: 1px solid ' + (on ? '#15161A' : '#C9CCD3') + '; background: ' + (on ? '#15161A' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#15161A') + '; font-weight: ' + (on ? '700' : '400')
+      };
+    });
+    const cur = defs.find((d) => d[0] === st.view);
+    const viewName = cur ? cur[1] : '';
+
+    const tagBase = 'position: absolute; left: 6px; top: 6px; font-size: 13px; font-weight: 700; padding: 1px 6px; border-radius: 4px; line-height: 1.5; ';
+    const sim = (o) => {
+      const pct = Math.round(o.now / o.goal * 100);
+      const remain = o.goal - o.now;
+      return {
+        name: o.name, kind: o.kind, init: o.init, tint: o.tint, remain,
+        tag: 'D-' + o.due,
+        tagStyle: tagBase + (o.due <= 3 ? 'background: #FFF1D6; color: #9A5B00' : 'background: #F4F5F7; color: #4B4F5A'),
+        barStyle: 'height: 6px; width: ' + pct + '%; background: ' + (pct >= 80 ? '#FF8A3D' : '#9A9EA8'),
+        aria: o.name + ', ' + o.kind + ', ' + o.goal + '명 중 ' + o.now + '명 모임, ' + remain + '명 남음, D-' + o.due
+      };
+    };
+    const similar = [
+      sim({ name: '쿠킹 팬미팅 소라', kind: 'K푸드', init: '', tint: '#7A5A2E url(photos/cook_sora.jpg) center 18%/cover', now: 64, goal: 100, due: 10 }),
+      sim({ name: '트로트 장미', kind: '가수', init: '', tint: '#7A2E3B url(photos/trot_rose.jpg) center 18%/cover', now: 186, goal: 200, due: 4 }),
+      sim({ name: '캠핑 수아', kind: '캠핑', init: '', tint: '#4E6B2E url(photos/camp_sua.jpg) center 18%/cover', now: 47, goal: 100, due: 14 })
+    ];
+
+    const tabs = [
+      ['홈', 'Main.dc.html', 'M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-7h-6v7H4a1 1 0 01-1-1z'],
+      ['지도', 'Map.dc.html', 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14'],
+      ['내 신청', 'MyJoin.dc.html', 'M3 7h18v4a2 2 0 000 4v4H3v-4a2 2 0 000-4zM9 7v12'],
+      ['찜', '#', 'M12 20s-7-4.4-9-8.8C1.8 8.2 3.8 5 7 5c2 0 3.2 1 4 2.3h2C13.8 6 15 5 17 5c3.2 0 5.2 3.2 4 6.2C19 15.6 12 20 12 20z'],
+      ['내 정보', 'Login.dc.html', 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0']
+    ].map(([label, href, icon]) => ({ label, href, icon }));
+
+    const nt = st.notify;
+    const rq = st.requested;
+    const ko = st.lang === 'ko';
+    return {
+      chips, viewName, similar, tabs,
+      frameAria: '미리보기, ' + viewName + ' 화면',
+      isDone: st.view === 'done',
+      isCancel: st.view === 'cancel',
+      isLoading: st.view === 'loading',
+      isError: st.view === 'error',
+      isNoLoc: st.view === 'noloc',
+      isNoResult: st.view === 'noresult',
+      skRows: [{ cards: [1, 2, 3] }, { cards: [1, 2, 3] }],
+
+      payLabel: st.paid ? '결제 화면으로 가는 중 (시안)' : '결제하기 · [표값]원',
+      pay: () => this.setState({ paid: true, liveMsg: '결제 화면으로 이동해요. 시안에서는 여기까지예요' }),
+      shareLabel: st.copied ? '링크를 복사했어요' : '친구에게 알리기 · 링크 복사',
+      copyLink: () => this.setState({ copied: true, liveMsg: '링크를 복사했어요' }),
+
+      notifyPressed: nt ? 'true' : 'false',
+      notifyFill: nt ? 'currentColor' : 'none',
+      notifyLabel: nt ? '다음 기회 알림 받는 중' : '다음 기회 알림 받기',
+      notifyStyle: 'height: 52px; border-radius: 10px; box-sizing: border-box; font-family: inherit; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; border: 1px solid ' + (nt ? '#15161A' : '#FF8A3D') + '; background: ' + (nt ? '#15161A' : '#FF8A3D') + '; color: ' + (nt ? '#FFFFFF' : '#1A0E05'),
+      toggleNotify: () => this.setState({ notify: !nt, liveMsg: !nt ? '하루를 찜했어요. 새 팬미팅이 열리면 알려 드려요' : '알림을 껐어요' }),
+
+      retry: () => this.setState({ view: 'loading', liveMsg: '다시 불러오는 중이에요' }),
+
+      agreeLabel: st.agreed ? '동의했어요 (시안)' : '위치 동의하기',
+      agreeLoc: () => this.setState({ agreed: true, liveMsg: '위치 사용에 동의했어요' }),
+
+      requestPressed: rq ? 'true' : 'false',
+      requestLabel: rq ? '요청했어요' : '요청하기',
+      requestStyle: 'margin-top: 8px; width: 100%; height: 52px; border-radius: 10px; box-sizing: border-box; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; border: 1px solid ' + (rq ? '#15161A' : '#FF8A3D') + '; background: ' + (rq ? '#15161A' : '#FF8A3D') + '; color: ' + (rq ? '#FFFFFF' : '#1A0E05'),
+      toggleRequest: () => this.setState({ requested: !rq, liveMsg: !rq ? '요청했어요. 같은 팬이 모이면 스타에게 전해요' : '요청을 거뒀어요' }),
+
+      langLabel: ko ? '한국어' : 'English',
+      langAria: ko ? '언어 바꾸기, 지금 한국어' : '언어 바꾸기, 지금 English',
+      toggleLang: () => this.setState({ lang: ko ? 'en' : 'ko' }),
+      liveMsg: st.liveMsg
+    };
+  }
+}
+</script>
+</body>
+</html>

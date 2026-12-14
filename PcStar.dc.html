@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>모이면온다 PC 스타 상세</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:inherit;text-decoration:none}a:hover{color:#15161A;text-decoration:underline}
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #1D5FD1; outline-offset: 2px; }
+label:focus-within { border-color: #1D5FD1 !important; box-shadow: 0 0 0 3px rgba(29,95,209,0.20); }
+</style>
+</helmet>
+<div style="width: 100%; min-height: 3200px; background: #FFFFFF; color: #15161A; font-family: 'Noto Sans KR', system-ui, sans-serif; line-height: 1.5">
+
+  <header style="position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid #E3E5EA">
+    <div style="max-width: 1440px; margin: 0 auto; padding: 0 32px; min-height: 68px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; box-sizing: border-box">
+      <a href="PcHome.dc.html" aria-label="모이면온다 첫 화면" style="display: flex; align-items: baseline; gap: 8px; text-decoration: none">
+        <span style="font-size: 24px; font-weight: 900; letter-spacing: -0.5px; line-height: 1.2">모이면<span style="color: #B84E0B">온다</span></span>
+        <span style="font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: #4B4F5A">MOIMONDA</span>
+      </a>
+      <nav aria-label="주 메뉴" style="display: flex; gap: 18px; font-size: 15px; color: #4B4F5A; flex-wrap: wrap">
+        <a href="PcHome.dc.html">홈</a>
+        <a href="PcHome.dc.html" style="color: #15161A; font-weight: 700" aria-current="page">곧 열려요</a>
+        <a href="#">내 주변</a>
+        <a href="#">온라인 팬미팅</a>
+        <a href="#">한정 굿즈</a>
+      </nav>
+      <div style="flex: 1"></div>
+      <label style="display: flex; align-items: center; gap: 8px; width: 220px; height: 40px; padding: 0 14px; border-radius: 20px; background: #F4F5F7; border: 1px solid #E3E5EA; box-sizing: border-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B4F5A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">스타 검색</span>
+        <input placeholder="스타·멤버·팬덤 이름으로 찾기" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #15161A; font-family: inherit; font-size: 15px">
+      </label>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+        <button onClick="{{toggleLang}}" aria-label="{{langAria}}" style="height: 44px; min-width: 44px; padding: 0 12px; border-radius: 22px; border: 1px solid #E3E5EA; background: #FFFFFF; color: #15161A; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 010 18"></path><path d="M12 3a14 14 0 000 18"></path></svg>
+          <span>{{langLabel}}</span>
+        </button>
+        <button aria-label="알림" style="width: 44px; height: 44px; border: 0; background: transparent; color: #15161A; cursor: pointer; display: flex; align-items: center; justify-content: center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 003.4 0"></path></svg>
+        </button>
+        <a href="#" style="height: 44px; padding: 0 10px; display: flex; align-items: center; font-size: 15px; color: #4B4F5A">찜</a>
+        <a href="#" style="height: 44px; padding: 0 10px; display: flex; align-items: center; font-size: 15px; color: #4B4F5A">내 신청</a>
+        <a href="PcHome.dc.html#partner" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #FF8A3D; color: #B84E0B; font-size: 15px; font-weight: 700; display: flex; align-items: center; box-sizing: border-box">스타·소속사 입점</a>
+        <a href="#" style="height: 40px; padding: 0 18px; border-radius: 8px; background: #15161A; color: #FFFFFF; font-size: 15px; font-weight: 700; display: flex; align-items: center">로그인</a>
+      </div>
+    </div>
+  </header>
+
+  <div style="max-width: 1440px; margin: 0 auto; padding: 20px 40px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
+
+    <nav aria-label="현재 위치" style="font-size: 13px; color: #4B4F5A; display: flex; gap: 6px; flex-wrap: wrap">
+      <a href="PcHome.dc.html">홈</a><span aria-hidden="true">›</span><a href="PcHome.dc.html">곧 열려요</a><span aria-hidden="true">›</span><span aria-current="page" style="color: #15161A; font-weight: 700">하루</span>
+    </nav>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; margin-top: -24px">
+
+      <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
+
+        <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden">
+          <div data-picture-slot style="position: absolute; inset: 0; background: #2A2320 url(photos/hero_haru.jpg) center/cover; color: transparent; display: flex; align-items: flex-end; justify-content: flex-start; padding: 16px; box-sizing: border-box; font-size: 15px">스타 인사 영상 또는 사진</div>
+          <button aria-label="인사 영상 보기" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 80px; height: 80px; border-radius: 40px; border: 0; background: rgba(255,255,255,0.92); cursor: pointer; display: flex; align-items: center; justify-content: center">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="#15161A" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+          </button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <span style="background: #E3F6EA; color: #1E7A44; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+              공식 확인
+            </span>
+            <span style="background: #F4F5F7; color: #4B4F5A; font-size: 13px; padding: 4px 10px; border-radius: 4px">먹방 유튜버</span>
+            <span style="background: #F4F5F7; color: #4B4F5A; font-size: 13px; padding: 4px 10px; border-radius: 4px">찜 3.4만</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+            <h1 style="margin: 0; font-size: 48px; font-weight: 900; letter-spacing: -1.5px; line-height: 1.2">하루</h1>
+            <button onClick="{{toggleFav}}" aria-pressed="{{favPressed}}" aria-label="하루 찜하기" style="{{favStyle}}">{{favLabel}}</button>
+            <sc-if value="{{favToast}}" hint-placeholder-val="{{ false }}">
+              <span role="status" style="font-size: 15px; color: #FFFFFF; background: #15161A; padding: 8px 14px; border-radius: 8px">이 스타의 새 팬미팅이 열리면 알려 드려요</span>
+            </sc-if>
+          </div>
+          <div style="font-size: 20px; font-weight: 700; line-height: 1.3">첫 팬미팅 · 미니 팬미팅 90분</div>
+          <div style="font-size: 13px; color: #4B4F5A">주최 [주최사·채널명] · 모이면온다 운영</div>
+          <p style="margin: 4px 0 0; font-size: 17px; line-height: 1.6; color: #4B4F5A; max-width: 720px">구독자분들과 처음으로 직접 만나요. 같이 먹고, 이야기하고, 사진도 찍어요. 목표 인원이 모이면 장소와 시간이 정해지고 알림을 보내 드려요.</p>
+        </div>
+
+        <section aria-labelledby="pc-info-h" style="display: flex; flex-direction: column; gap: 14px">
+          <h2 id="pc-info-h" style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.3">행사 정보</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px">
+            <div style="background: #F4F5F7; border: 1px solid #E3E5EA; border-radius: 10px; padding: 16px"><div style="font-size: 13px; color: #4B4F5A">형식</div><div style="font-size: 17px; font-weight: 700; margin-top: 4px">미니 팬미팅 90분</div></div>
+            <div style="background: #F4F5F7; border: 1px solid #E3E5EA; border-radius: 10px; padding: 16px"><div style="font-size: 13px; color: #4B4F5A">장소·날짜</div><div style="font-size: 17px; font-weight: 700; margin-top: 4px">투표 중</div><div style="font-size: 13px; color: #4B4F5A; margin-top: 2px">지금 1위 서울 강남 · 1월 18일(토)</div></div>
+            <div style="background: #F4F5F7; border: 1px solid #E3E5EA; border-radius: 10px; padding: 16px"><div style="font-size: 13px; color: #4B4F5A">포함</div><div style="font-size: 17px; font-weight: 700; margin-top: 4px">사인 · 단체 사진</div></div>
+            <div style="background: #F4F5F7; border: 1px solid #E3E5EA; border-radius: 10px; padding: 16px"><div style="font-size: 13px; color: #4B4F5A">표값</div><div style="font-size: 17px; font-weight: 700; margin-top: 4px">[표값]원 · 모이면 결제</div></div>
+            <div style="background: #F4F5F7; border: 1px solid #E3E5EA; border-radius: 10px; padding: 16px"><div style="font-size: 13px; color: #4B4F5A">입장</div><div style="font-size: 17px; font-weight: 700; margin-top: 4px">실명 QR 입장권</div><div style="font-size: 13px; color: #4B4F5A; margin-top: 2px">본인만 입장 · 되팔기 불가 · [본인 확인 방법]</div></div>
+            <div style="background: #F4F5F7; border: 1px solid #E3E5EA; border-radius: 10px; padding: 16px"><div style="font-size: 13px; color: #4B4F5A">나이 조건</div><div style="font-size: 17px; font-weight: 700; margin-top: 4px">[연령 조건]</div></div>
+          </div>
+        </section>
+
+        <section aria-labelledby="pc-way-h" style="display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+            <h2 id="pc-way-h" style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.3">오시는 길</h2>
+            <span style="font-size: 13px; color: #4B4F5A; background: #F4F5F7; border: 1px solid #E3E5EA; padding: 2px 10px; border-radius: 12px">장소 확정 전 · 투표 1위 서울 강남 기준</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px">
+            <div style="background: #F4F5F7; border: 1px solid #E3E5EA; border-radius: 10px; padding: 18px; display: flex; gap: 12px">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#15161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"></rect><path d="M5 11h14"></path><circle cx="9" cy="14" r="0.5"></circle><circle cx="15" cy="14" r="0.5"></circle><path d="M8 21l2-4"></path><path d="M16 21l-2-4"></path></svg>
+              <div>
+                <div style="font-size: 13px; color: #4B4F5A">가까운 지하철역</div>
+                <div style="font-size: 17px; font-weight: 700">[역 이름] · 도보 [n]분</div>
+                <div style="font-size: 13px; color: #4B4F5A; margin-top: 2px">[출구 번호]번 출구 기준</div>
+              </div>
+            </div>
+            <div style="background: #F4F5F7; border: 1px solid #E3E5EA; border-radius: 10px; padding: 18px; display: flex; gap: 12px">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#15161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M3 11h18"></path><circle cx="7.5" cy="19" r="1.5"></circle><circle cx="16.5" cy="19" r="1.5"></circle></svg>
+              <div>
+                <div style="font-size: 13px; color: #4B4F5A">팬 셔틀버스 · 모이면 출발</div>
+                <div style="font-size: 17px; font-weight: 700">부산 출발 셔틀 모집 중</div>
+                <div style="font-size: 13px; color: #4B4F5A; margin-top: 2px">지역별로 [최소 인원]명이 모이면 출발 · [출발 장소] · [요금]원</div>
+              </div>
+            </div>
+            <div style="background: #F4F5F7; border: 1px solid #E3E5EA; border-radius: 10px; padding: 18px; display: flex; gap: 12px">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#15161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M9 17V7h4a3 3 0 010 6H9"></path></svg>
+              <div style="display: flex; flex-direction: column; gap: 4px">
+                <div style="font-size: 13px; color: #4B4F5A">주차</div>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center">
+                  <span style="background: #E3F6EA; color: #1E7A44; font-size: 15px; font-weight: 700; padding: 3px 10px; border-radius: 6px">주차 가능</span>
+                  <span style="font-size: 15px; font-weight: 700">[n]대</span>
+                </div>
+                <div style="font-size: 13px; color: #4B4F5A">요금 [요금] · 장애인 주차 [n]자리</div>
+                <div style="font-size: 13px; color: #4B4F5A">자리가 적으면 대중교통을 권해요</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="pc-safe-h" style="background: #F4F5F7; border: 1px solid #E3E5EA; border-radius: 12px; padding: 22px 24px; display: flex; gap: 16px; align-items: flex-start">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1E7A44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <h2 id="pc-safe-h" style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.3">안심 약속</h2>
+            <ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: #15161A">
+              <li>스타 사정으로 취소되면 전액 환불 · [n]일 안에</li>
+              <li>행사 [n]일 전까지 내가 취소하면 [환불 기준]</li>
+              <li>결제는 모이면온다 앱 안에서만 해요. 개인 계좌로 돈을 보내라는 연락은 사기예요.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section aria-labelledby="pc-map-h" style="display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+            <h2 id="pc-map-h" style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.3">모이는 장소 지도</h2>
+            <span style="font-size: 13px; font-weight: 700; color: #9A5B00; background: #FFF1D6; padding: 2px 10px; border-radius: 12px">장소 확정 전 · 투표 1위 지역</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 24px; background: #F4F5F7; border: 1px solid #E3E5EA; border-radius: 12px; padding: 24px; box-sizing: border-box">
+            <svg viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="지역별 신청 수 지도: 서울 강남 {{mapVotes.seoul}}명, 부산 서면 {{mapVotes.busan}}명, 대구 동성로 {{mapVotes.daegu}}명" style="flex: 0 0 auto; max-width: 100%; height: auto">
+              <path d="M118 28 L160 18 L196 34 L214 70 L236 108 L250 160 L256 214 L254 262 L246 304 L230 334 L206 350 L178 344 L152 360 L124 356 L98 340 L84 308 L72 270 L84 232 L74 196 L90 160 L80 128 L94 96 L104 62 Z" fill="#FFFFFF" stroke="#C9CCD3" stroke-width="2" stroke-linejoin="round"></path>
+              <ellipse cx="112" cy="398" rx="26" ry="11" fill="#FFFFFF" stroke="#C9CCD3" stroke-width="2"></ellipse>
+              <circle cx="112" cy="112" r="32" fill="rgba(255,138,61,0.40)" stroke="#FF8A3D" stroke-width="2"></circle>
+              <circle cx="112" cy="112" r="4" fill="#B84E0B"></circle>
+              <text x="152" y="104" font-size="15" font-weight="700" fill="#15161A" font-family="Noto Sans KR, sans-serif">서울 강남</text>
+              <text x="152" y="122" font-size="13" font-weight="700" fill="#B84E0B" font-family="Noto Sans KR, sans-serif">{{mapVotes.seoul}}명 · 1위</text>
+              <circle cx="200" cy="262" r="22" fill="rgba(75,79,90,0.18)" stroke="#4B4F5A" stroke-width="1.5"></circle>
+              <circle cx="200" cy="262" r="3.5" fill="#4B4F5A"></circle>
+              <text x="140" y="232" font-size="13" font-weight="700" fill="#15161A" font-family="Noto Sans KR, sans-serif">대구 동성로 {{mapVotes.daegu}}명</text>
+              <circle cx="226" cy="322" r="24" fill="rgba(75,79,90,0.18)" stroke="#4B4F5A" stroke-width="1.5"></circle>
+              <circle cx="226" cy="322" r="3.5" fill="#4B4F5A"></circle>
+              <text x="146" y="374" font-size="13" font-weight="700" fill="#15161A" font-family="Noto Sans KR, sans-serif">부산 서면 {{mapVotes.busan}}명</text>
+            </svg>
+            <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+              <div style="font-size: 15px; color: #4B4F5A">동그라미가 클수록 그 지역을 고른 팬이 많아요. 가장 많이 고른 곳에서 열려요.</div>
+              <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+                <sc-for list="{{mapList}}" as="m" hint-placeholder-count="4">
+                  <li style="display: flex; flex-direction: column; gap: 4px">
+                    <div style="display: flex; justify-content: space-between; font-size: 15px"><span style="{{m.nameStyle}}">{{m.rank}}. {{m.label}}</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">{{m.votes}}명</span></div>
+                    <div aria-hidden="true" style="height: 6px; background: #E8E9ED; border-radius: 3px; overflow: hidden"><div style="{{m.barStyle}}"></div></div>
+                  </li>
+                </sc-for>
+              </ol>
+              <div style="font-size: 13px; color: #4B4F5A">온라인 생중계는 지도에 표시하지 않아요. 지도는 대략적인 모양이에요.</div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="pc-goods-h" style="display: flex; flex-direction: column; gap: 14px">
+          <h2 id="pc-goods-h" style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.3">이 팬미팅 한정 굿즈</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px">
+            <div style="display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 1 / 1; border-radius: 10px; background: #3A2A24; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #FFFFFF">포토카드</div><div style="font-size: 15px; font-weight: 500">한정 포토카드 세트</div></div>
+            <div style="display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 1 / 1; border-radius: 10px; background: #24303A; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #FFFFFF">티셔츠</div><div style="font-size: 15px; font-weight: 500">사인 티셔츠</div></div>
+            <div style="display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 1 / 1; border-radius: 10px; background: #2A3A24; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #FFFFFF">응원봉</div><div style="font-size: 15px; font-weight: 500">이름 응원봉</div></div>
+            <div style="display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 1 / 1; border-radius: 10px; background: #3A2436; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #FFFFFF">사진</div><div style="font-size: 15px; font-weight: 500">현장 사진 묶음</div></div>
+          </div>
+        </section>
+      </div>
+
+      <aside aria-label="만나고 싶어요 신청" style="flex: 1 1 360px; max-width: 420px; position: sticky; top: 92px; align-self: flex-start; max-height: calc(100vh - 116px); overflow-y: auto; background: #FFFFFF; border: 1px solid #E3E5EA; border-radius: 14px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 4px 20px rgba(21,22,26,0.06)">
+
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap">
+            <div>
+              <div style="font-size: 13px; color: #4B4F5A">만나고 싶어요 {{count}}명</div>
+              <div style="font-variant-numeric: tabular-nums; line-height: 1.2"><span style="font-size: 34px; font-weight: 900; color: #B84E0B">{{count}}</span> <span style="font-size: 17px; font-weight: 500; color: #4B4F5A">/ 300명</span></div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
+              <span style="{{dueStyle}}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+                {{dueText}}
+              </span>
+              <span style="font-size: 13px; color: #4B4F5A; background: #F4F5F7; border: 1px solid #E3E5EA; padding: 2px 8px; border-radius: 4px">못 채우면 자동 취소</span>
+            </div>
+          </div>
+          <div role="progressbar" aria-valuemin="0" aria-valuemax="300" aria-valuenow="{{count}}" aria-valuetext="300명 중 {{count}}명, 마감 3일 남음" style="height: 10px; background: #E8E9ED; border-radius: 5px; overflow: hidden">
+            <div style="{{barStyle}}"></div>
+          </div>
+          <div style="font-size: 17px; font-weight: 700; color: #15161A; font-variant-numeric: tabular-nums"><span style="color: #B84E0B">{{remain}}명</span>만 더 모이면 열려요</div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 6px 6px 14px; background: #F4F5F7; border-radius: 10px; font-size: 15px; color: #15161A">
+          <span><b>지금은 무료</b> · 자동 결제 없음 · 못 모이면 자동 취소</span>
+          <button onClick="{{togglePay}}" aria-expanded="{{payOpenAria}}" style="flex: none; height: 44px; padding: 0 8px; border: 0; background: transparent; color: #4B4F5A; font-family: inherit; font-size: 13px; text-decoration: underline; cursor: pointer">{{payToggleLabel}}</button>
+        </div>
+        <sc-if value="{{payOpen}}" hint-placeholder-val="{{ false }}">
+        <ol aria-label="결제 안내" style="margin: 0; padding: 16px; list-style: none; background: #F4F5F7; border-radius: 10px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: #15161A; line-height: 1.5">
+          <li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 24px; height: 24px; border-radius: 12px; background: #FF8A3D; color: #1A0E05; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span><span><b>지금:</b> 만나고 싶어요는 무료예요 · 카드 등록 없음</span></li>
+          <li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 24px; height: 24px; border-radius: 12px; border: 1.5px solid #C9CCD3; box-sizing: border-box; color: #4B4F5A; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span><span><b>300명이 모이면:</b> 알림을 보내 드리고, [결제 기한] 안에 [표값]원을 결제한 분만 자리가 확정돼요 (자동 결제 없음)</span></li>
+          <li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 24px; height: 24px; border-radius: 12px; border: 1.5px solid #C9CCD3; box-sizing: border-box; color: #4B4F5A; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span><span><b>마감까지 못 채우면:</b> 자동으로 취소돼요 · 낼 돈 없음</span></li>
+        </ol>
+        </sc-if>
+
+        <fieldset id="pick-region" role="radiogroup" aria-labelledby="pc-region-legend" style="border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+          <legend id="pc-region-legend" style="font-size: 22px; font-weight: 700; line-height: 1.3; padding: 0">어디서 만나고 싶어요?</legend>
+          <div style="grid-column: 1 / -1; font-size: 13px; color: #4B4F5A; margin-bottom: 4px">가장 많이 고른 장소·날짜에서 열려요. 어디를 골라도 모인 인원 {{count}}명에 함께 세어져요</div>
+          <sc-for list="{{regions}}" as="g" hint-placeholder-count="4">
+            <button id="{{g.id}}" role="radio" aria-checked="{{g.on}}" aria-disabled="{{g.disabled}}" tabindex="{{g.tab}}" onClick="{{g.pick}}" onKeyDown="{{g.key}}" style="{{g.style}}">
+              <div aria-hidden="true" style="{{g.fillStyle}}"></div>
+              <span style="position: relative; font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 6px">
+                <sc-if value="{{g.isOn}}" hint-placeholder-val="{{ false }}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B84E0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                </sc-if>
+                {{g.label}}
+              </span>
+              <span style="position: relative; font-size: 13px; color: #4B4F5A; font-variant-numeric: tabular-nums">{{g.votes}}명</span>
+            </button>
+          </sc-for>
+        </fieldset>
+
+        <div role="radiogroup" aria-labelledby="pc-date-h" style="display: flex; flex-direction: column; gap: 10px">
+          <h2 id="pc-date-h" style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.3">언제가 좋아요? <span style="font-size: 15px; font-weight: 500; color: #4B4F5A">(가장 많이 고른 날로 열려요)</span></h2>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <sc-for list="{{dates}}" as="d" hint-placeholder-count="3">
+              <button id="{{d.id}}" role="radio" aria-checked="{{d.on}}" aria-disabled="{{d.disabled}}" tabindex="{{d.tab}}" onClick="{{d.pick}}" onKeyDown="{{d.key}}" style="{{d.style}}">{{d.label}}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{joined}}" hint-placeholder-val="{{ false }}">
+            <div style="font-size: 13px; color: #4B4F5A">바꾸려면 신청을 취소하고 다시 골라 주세요</div>
+          </sc-if>
+        </div>
+
+        <span aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{liveMsg}}</span>
+
+        <sc-if value="{{notJoined}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <button onClick="{{join}}" aria-pressed="false" style="min-height: 54px; padding: 8px 16px; border-radius: 10px; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; border: 0; background: #FF8A3D; color: #1A0E05; line-height: 1.3">{{joinLabel}}</button>
+            <p style="margin: 0; text-align: center; font-size: 15px; color: #4B4F5A">지금은 무료 · 언제든 취소할 수 있어요</p>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{joined}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <div role="status" style="font-size: 15px; font-weight: 700; color: #1E7A44; background: #E3F6EA; border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; gap: 6px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+              {{joinedText}}
+            </div>
+            <button onClick="{{openShare}}" style="height: 52px; border-radius: 10px; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; border: 0; background: #FF8A3D; color: #1A0E05">{{shareLabel}}</button>
+
+            <sc-if value="{{shareOpen}}" hint-placeholder-val="{{ false }}">
+              <div role="dialog" aria-label="친구에게 알리기" style="border: 1px solid #E3E5EA; background: #F4F5F7; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+                <div style="display: flex; justify-content: space-between; align-items: center">
+                  <span style="font-size: 15px; font-weight: 700">링크로 알리기</span>
+                  <button onClick="{{closeShare}}" aria-label="공유 닫기" style="width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; color: #15161A; display: flex; align-items: center; justify-content: center">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                  </button>
+                </div>
+                <div style="display: flex; gap: 8px">
+                  <div style="flex: 1; min-width: 0; height: 44px; border: 1px solid #E3E5EA; background: #FFFFFF; border-radius: 8px; padding: 0 12px; display: flex; align-items: center; font-size: 15px; color: #4B4F5A">[공유 링크]</div>
+                  <button onClick="{{copyLink}}" style="height: 44px; padding: 0 14px; border-radius: 8px; border: 0; background: #15161A; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{copyLabel}}</button>
+                </div>
+              </div>
+            </sc-if>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+              <a href="#" style="min-height: 44px; display: flex; align-items: center; font-size: 15px; color: #15161A; font-weight: 500">내 신청에서 보기 ›</a>
+              <button onClick="{{askCancel}}" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; font-family: inherit; font-size: 15px; color: #4B4F5A; text-decoration: underline; cursor: pointer">신청 취소</button>
+            </div>
+
+            <sc-if value="{{confirmCancel}}" hint-placeholder-val="{{ false }}">
+              <div role="alertdialog" aria-labelledby="pc-cancel-q" style="border: 1px solid #C9CCD3; background: #FFFFFF; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 6px 24px rgba(21,22,26,0.12)">
+                <div id="pc-cancel-q" style="font-size: 17px; font-weight: 700; line-height: 1.4">신청을 취소할까요? 모인 인원에서 1명 빠져요</div>
+                <button onClick="{{keepJoin}}" style="height: 52px; border-radius: 10px; border: 0; background: #FF8A3D; color: #1A0E05; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">계속 신청하기</button>
+                <button onClick="{{doCancel}}" style="height: 48px; border-radius: 10px; border: 0; background: transparent; color: #4B4F5A; font-family: inherit; font-size: 15px; cursor: pointer">취소하기</button>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </aside>
+    </div>
+
+    <section aria-labelledby="pc-similar-h" style="display: flex; flex-direction: column; gap: 16px">
+      <h2 id="pc-similar-h" style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.3">이 스타를 찜한 팬이 함께 찜한 스타</h2>
+      <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px">
+        <sc-for list="{{similar}}" as="s" hint-placeholder-count="6">
+          <a href="PcStar.dc.html" aria-label="{{s.aria}}" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none">
+            <div style="position: relative; aspect-ratio: 3 / 4; border-radius: 10px; background: {{s.tint}}; display: flex; align-items: center; justify-content: center">
+              <span aria-hidden="true" style="{{s.tagStyle}}">{{s.tag}}</span>
+              <span aria-hidden="true" style="font-size: 64px; font-weight: 900; color: rgba(255,255,255,0.9)">{{s.init}}</span>
+            </div>
+            <div style="font-size: 16px; font-weight: 700; line-height: 1.3">{{s.name}}</div>
+            <div style="font-size: 13px; color: #4B4F5A">{{s.kind}} · <span style="{{s.infoStyle}}">{{s.info}}</span></div>
+            <sc-if value="{{s.collecting}}" hint-placeholder-val="{{ true }}">
+              <div aria-hidden="true" style="height: 6px; background: #E8E9ED; border-radius: 3px; overflow: hidden"><div style="{{s.barStyle}}"></div></div>
+            </sc-if>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3010}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { region: '서울 강남', date: '1월 18일(토)', joined: false, confirmCancel: false, shareOpen: false, copied: false, live: '', fav: false, favToast: false, favShown: false, lang: 'ko', payOpen: false };
+  }
+  focusLater(id) {
+    setTimeout(() => { const el = document.getElementById(id); if (el) el.focus(); }, 0);
+  }
+  renderVals() {
+    const st = this.state;
+    const joined = st.joined;
+    const GOAL = 300;
+    const baseRegions = [['서울 강남', 142], ['부산 서면', 61], ['대구 동성로', 47], ['온라인 생중계', 20]];
+    const raw = baseRegions.map(([l, v]) => [l, v + (joined && st.region === l ? 1 : 0)]);
+    const max = Math.max(...raw.map((r) => r[1]));
+    const regionLabels = raw.map((r) => r[0]);
+    const regions = raw.map(([label, votes], i) => {
+      const on = st.region === label;
+      const move = (dir) => {
+        if (joined) return;
+        const next = (i + dir + regionLabels.length) % regionLabels.length;
+        this.setState({ region: regionLabels[next] });
+        this.focusLater('pc-rg-' + next);
+      };
+      return {
+        id: 'pc-rg-' + i,
+        label, votes,
+        on: on ? 'true' : 'false',
+        isOn: on,
+        tab: on ? '0' : '-1',
+        disabled: joined ? 'true' : 'false',
+        fillStyle: 'position: absolute; left: 0; top: 0; bottom: 0; width: ' + Math.round((votes / max) * 100) + '%; background: ' + (on ? 'rgba(255,138,61,0.30)' : 'rgba(21,22,26,0.06)'),
+        pick: () => { if (!joined) this.setState({ region: label }); },
+        key: (e) => {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+          if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+        },
+        style: 'position: relative; overflow: hidden; min-height: 56px; border-radius: 8px; padding: 6px 12px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; font-family: inherit; color: #15161A; background: #F4F5F7; text-align: left; cursor: ' + (joined ? 'default' : 'pointer') + '; opacity: ' + (joined ? '0.5' : '1') + '; border: ' + (on ? '2px solid #15161A' : '1px solid #C9CCD3')
+      };
+    });
+    const dateLabels = ['1월 18일(토)', '1월 19일(일)', '1월 25일(토)'];
+    const dates = dateLabels.map((label, i) => {
+      const on = st.date === label;
+      const move = (dir) => {
+        if (joined) return;
+        const next = (i + dir + dateLabels.length) % dateLabels.length;
+        this.setState({ date: dateLabels[next] });
+        this.focusLater('pc-dt-' + next);
+      };
+      return {
+        id: 'pc-dt-' + i,
+        label,
+        on: on ? 'true' : 'false',
+        tab: on ? '0' : '-1',
+        disabled: joined ? 'true' : 'false',
+        pick: () => { if (!joined) this.setState({ date: label }); },
+        key: (e) => {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+          if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+        },
+        style: 'height: 44px; padding: 0 16px; border-radius: 22px; font-family: inherit; font-size: 15px; cursor: ' + (joined ? 'default' : 'pointer') + '; opacity: ' + (joined ? '0.5' : '1') + '; border: 1px solid ' + (on ? '#15161A' : '#C9CCD3') + '; background: ' + (on ? '#15161A' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#15161A') + '; font-weight: ' + (on ? '700' : '500')
+      };
+    });
+
+    const count = 270 + (joined ? 1 : 0);
+    const remain = GOAL - count;
+    const pct = Math.round((count / GOAL) * 100);
+
+    // 마감: 1월 15일(수) 23:59 — 시안 기준 남은 날 3일
+    const daysLeft = 3;
+    const dueText = daysLeft < 1 ? '오늘 23:59 마감' : 'D-' + daysLeft + ' · 1월 15일(수) 23:59 마감';
+    const warn = daysLeft <= 3;
+    const dueStyle = 'display: inline-flex; align-items: center; gap: 4px; font-size: 13px; padding: 3px 8px; border-radius: 4px; font-variant-numeric: tabular-nums; ' + (warn ? 'color: #9A5B00; background: #FFF1D6; font-weight: 700' : 'color: #4B4F5A; background: #F4F5F7; font-weight: 500');
+
+    const mapRaw = raw.slice().sort((a, b) => b[1] - a[1]);
+    const mapMax = mapRaw[0][1];
+    const mapList = mapRaw.map(([label, votes], i) => ({
+      rank: i + 1, label, votes,
+      nameStyle: i === 0 ? 'font-weight: 700; color: #15161A' : 'color: #15161A',
+      barStyle: 'height: 6px; border-radius: 3px; width: ' + Math.round((votes / mapMax) * 100) + '%; background: ' + (i === 0 ? '#FF8A3D' : '#8A8F9A')
+    }));
+    const vOf = (l) => raw.find((r) => r[0] === l)[1];
+
+    const card = (name, kind, init, tint, status, due, now, goal, likes) => {
+      const collecting = status === '모으는 중';
+      const left = collecting ? goal - now : 0;
+      const p = collecting ? Math.round((now / goal) * 100) : 0;
+      let tag = '모집 전';
+      let tagColor = 'background: rgba(0,0,0,0.55); color: #FFFFFF';
+      let info = '찜 ' + likes;
+      let infoStyle = 'color: #4B4F5A';
+      let aria = name + ', ' + kind + ', 모집 전, 찜 ' + likes;
+      if (collecting) {
+        tag = 'D-' + due; tagColor = 'background: #FF8A3D; color: #1A0E05';
+        info = left + '명 남음'; infoStyle = 'color: #B84E0B; font-weight: 700';
+        aria = name + ', ' + kind + ', ' + goal + '명 중 ' + now + '명 모임, ' + left + '명 남음, D-' + due;
+      } else if (status === '열림 확정') {
+        tag = '열려요'; tagColor = 'background: #E3F6EA; color: #1E7A44';
+        info = '열림 확정'; infoStyle = 'color: #1E7A44; font-weight: 700';
+        aria = name + ', ' + kind + ', 열림 확정';
+      }
+      return {
+        name, kind, init, tint, tag, info, infoStyle, aria, collecting,
+        tagStyle: 'position: absolute; left: 8px; top: 8px; font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 4px; ' + tagColor,
+        barStyle: 'height: 6px; border-radius: 3px; width: ' + p + '%; background: ' + (p >= 80 ? '#FF8A3D' : '#8A8F9A')
+      };
+    };
+
+    return {
+      regions, dates, count, remain,
+      joined, notJoined: !joined,
+      confirmCancel: st.confirmCancel,
+      shareOpen: st.shareOpen,
+      liveMsg: st.live,
+      dueText, dueStyle,
+      barStyle: 'height: 10px; border-radius: 5px; width: ' + pct + '%; background: linear-gradient(90deg, #FF8A3D, #FFB27F); transition: width .6s ease-out',
+      mapList,
+      mapVotes: { seoul: vOf('서울 강남'), busan: vOf('부산 서면'), daegu: vOf('대구 동성로') },
+      payOpen: this.state.payOpen, payOpenAria: this.state.payOpen ? 'true' : 'false', payToggleLabel: this.state.payOpen ? '접기' : '자세히',
+      togglePay: () => this.setState({ payOpen: !this.state.payOpen }),
+      joinLabel: '만나고 싶어요 · ' + st.region + ' · ' + st.date,
+      joinedText: '신청 완료 · ' + st.region + ' · ' + st.date,
+      shareLabel: '친구에게 알리기 · 앞으로 ' + remain + '명',
+      copyLabel: st.copied ? '복사했어요' : '링크 복사',
+      join: () => this.setState({ joined: true, confirmCancel: false, live: '신청했어요. ' + (270 + 1) + '/' + GOAL + '명' }),
+      openShare: () => this.setState({ shareOpen: true, copied: false }),
+      closeShare: () => this.setState({ shareOpen: false }),
+      copyLink: () => this.setState({ copied: true }),
+      askCancel: () => this.setState({ confirmCancel: true }),
+      keepJoin: () => this.setState({ confirmCancel: false }),
+      doCancel: () => this.setState({ joined: false, confirmCancel: false, shareOpen: false, live: '신청을 취소했어요' }),
+      favPressed: st.fav ? 'true' : 'false',
+      favLabel: st.fav ? '✓ 찜했어요' : '+ 찜하기',
+      favToast: st.favToast,
+      favStyle: 'height: 40px; padding: 0 16px; border-radius: 8px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; border: 1px solid ' + (st.fav ? '#15161A' : '#C9CCD3') + '; background: ' + (st.fav ? '#15161A' : '#F4F5F7') + '; color: ' + (st.fav ? '#FFFFFF' : '#15161A'),
+      toggleFav: () => {
+        const next = !st.fav;
+        const showToast = next && !st.favShown;
+        this.setState({ fav: next, favToast: showToast, favShown: st.favShown || next });
+        if (showToast) setTimeout(() => this.setState({ favToast: false }), 3000);
+      },
+      langLabel: st.lang === 'ko' ? '한국어' : 'English',
+      langAria: st.lang === 'ko' ? '언어 바꾸기, 지금 한국어' : '언어 바꾸기, 지금 English',
+      toggleLang: () => this.setState({ lang: st.lang === 'ko' ? 'en' : 'ko' }),
+      similar: [
+        card('요리왕 다온', 'K푸드 · 쿠킹 팬미팅', '', '#7A3B4E url(photos/chef_daon.jpg) center 18%/cover', '모으는 중', 5, 170, 200, ''),
+        card('뷰티 유나', 'K뷰티 · 뷰티 클래스', '', '#6B3B7A url(photos/beauty_min.jpg) center 18%/cover', '모으는 중', 9, 60, 100, ''),
+        card('배우 서진', 'K드라마 · 대본 낭독', '서', '#2E4E7A', '열림 확정', 0, 0, 0, ''),
+        card('지우요가', '운동·요가', '', '#2E5E4E url(photos/yoga_jiwoo.jpg) center 18%/cover', '모으는 중', 2, 88, 100, ''),
+        card('캠핑 수아', '캠핑', '', '#4E6B2E url(photos/camp_sua.jpg) center 18%/cover', '요청 받는 중', 0, 0, 0, '2.1만'),
+        card('여행가 한결', '여행', '', '#2E6B7A url(photos/travel_hangyeol.jpg) center 18%/cover', '요청 받는 중', 0, 0, 0, '1.2만')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

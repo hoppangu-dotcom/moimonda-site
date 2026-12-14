@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>모이면온다 로그인·가입</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+html{scroll-padding-bottom:120px}
+body{margin:0;background:#FFFFFF}
+a{color:inherit;text-decoration:none}
+a:focus-visible, button:focus-visible, input:focus-visible{outline:3px solid #1D5FD1;outline-offset:2px}
+label:focus-within{border-color:#1D5FD1}
+input::placeholder{color:#6B6F7A}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1720px; overflow: hidden; background: #FFFFFF; color: #15161A; font-family: 'Noto Sans KR', system-ui, sans-serif; line-height: 1.5; display: flex; flex-direction: column">
+
+  <span class="sr" role="status" aria-live="polite">{{liveMsg}}</span>
+
+  <header style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 8px 6px 4px; background: rgba(255,255,255,0.96); border-bottom: 1px solid #E3E5EA">
+    <div style="display: flex; align-items: center; gap: 2px">
+      <a href="Main.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #15161A">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <span style="font-size: 17px; font-weight: 700; line-height: 1.3">로그인·가입</span>
+    </div>
+    <button onClick="{{toggleLang}}" aria-label="{{langAria}}" style="min-width: 44px; height: 44px; padding: 0 10px; border: 1px solid #E3E5EA; border-radius: 22px; background: #FFFFFF; color: #15161A; font-family: inherit; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 4px; cursor: pointer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"></path></svg>
+      <span>{{langLabel}}</span>
+    </button>
+  </header>
+
+  <section aria-labelledby="h-login" style="flex: none; padding: 28px 16px 0; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+    <div aria-hidden="true" style="font-size: 34px; font-weight: 900; letter-spacing: -1px; line-height: 1.2">모이면<span style="color: #B84E0B">온다</span></div>
+    <h1 id="h-login" style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3">팬이 모이면 스타가 와요</h1>
+    <p style="margin: 0; font-size: 15px; color: #4B4F5A; line-height: 1.5">카카오 계정으로 바로 시작해요</p>
+  </section>
+
+  <section aria-label="지금 모이는 팬미팅" style="flex: none; margin: 20px 16px 0; padding: 14px 16px; border-radius: 12px; background: #F4F5F7; border: 1px solid #E3E5EA; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 8px; background: #7A3B2E url(photos/haru.jpg) center 18%/cover; color: rgba(255,255,255,0.92); font-size: 22px; font-weight: 900; display: flex; align-items: center; justify-content: center"></div>
+      <div style="display: flex; flex-direction: column; min-width: 0">
+        <span style="font-size: 16px; font-weight: 700; line-height: 1.3">하루의 첫 팬미팅</span>
+        <span style="font-size: 13px; color: #4B4F5A; line-height: 1.4">먹방 유튜버 · 지금 1위 서울 강남, 1월 18일(토)</span>
+      </div>
+    </div>
+    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+      <span style="font-size: 15px; font-weight: 700; line-height: 1.3"><b style="color: #B84E0B; font-variant-numeric: tabular-nums">{{remain}}명</b>만 더 모이면 열려요</span>
+      <span style="font-size: 13px; color: #4B4F5A; font-variant-numeric: tabular-nums; white-space: nowrap">{{count}} / {{goal}}명</span>
+    </div>
+    <div role="progressbar" aria-label="모인 인원" aria-valuemin="0" aria-valuemax="{{goal}}" aria-valuenow="{{count}}" aria-valuetext="{{valueText}}" style="height: 6px; background: #E8E9ED; border-radius: 3px; overflow: hidden">
+      <div style="height: 6px; background: #FF8A3D; border-radius: 3px; width: {{pct}}%"></div>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap">
+      <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: #FFF1D6; color: #9A5B00; font-variant-numeric: tabular-nums">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        D-3 · 1월 15일(수) 23:59 마감
+      </span>
+      <span style="font-size: 13px; color: #4B4F5A">로그인하면 만나고 싶어요를 누를 수 있어요</span>
+    </div>
+  </section>
+
+  <sc-if value="{{isStart}}" hint-placeholder-val="{{ true }}">
+    <section aria-label="로그인 방법" style="flex: none; padding: 24px 16px 0; display: flex; flex-direction: column; gap: 10px">
+      <button onClick="{{startKakao}}" style="height: 56px; border: 0; border-radius: 12px; background: #FEE500; color: rgba(0,0,0,0.85); font-family: inherit; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.5c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.3 6.2l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .7.1 1.1.1 5.2 0 9.4-3.3 9.4-7.5S17.2 3.5 12 3.5z"></path></svg>
+        카카오로 3초 만에 시작하기
+      </button>
+      <p style="margin: 0; font-size: 13px; color: #4B4F5A; line-height: 1.5; text-align: center">비밀번호 없이 가입돼요 · 처음이면 가입, 이미 있으면 로그인</p>
+      <div aria-hidden="true" style="display: flex; align-items: center; gap: 10px; color: #4B4F5A; font-size: 13px; margin: 6px 0 0">
+        <span style="flex: 1; height: 1px; background: #E3E5EA"></span>
+        카카오 계정이 없다면
+        <span style="flex: 1; height: 1px; background: #E3E5EA"></span>
+      </div>
+      <button onClick="{{startPhone}}" style="height: 48px; border: 1px solid #C9CCD3; border-radius: 8px; background: #FFFFFF; color: #15161A; font-family: inherit; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg>
+        휴대폰 번호로 가입하기
+      </button>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{isKakao}}" hint-placeholder-val="{{ false }}">
+    <section aria-labelledby="h-kakao" style="flex: none; padding: 20px 16px 0; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <h2 id="h-kakao" style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3">카카오 계정으로 가입</h2>
+        <button onClick="{{backToStart}}" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #4B4F5A; font-family: inherit; font-size: 15px; text-decoration: underline; cursor: pointer">다른 방법으로</button>
+      </div>
+      <div style="padding: 14px; border-radius: 12px; background: #FFFBE0; border: 1px solid #F2E27A; display: flex; align-items: center; gap: 12px">
+        <div aria-hidden="true" style="flex: none; width: 52px; height: 52px; border-radius: 26px; background: #D9C9A8 url(photos/cook_sora.jpg) center 18%/cover"></div>
+        <div style="display: flex; flex-direction: column; min-width: 0">
+          <span style="font-size: 13px; color: #4B4F5A">카카오에서 받아온 정보</span>
+          <span style="font-size: 16px; font-weight: 700; line-height: 1.3">[카카오 닉네임] · 프로필 사진</span>
+        </div>
+        <span style="margin-left: auto; flex: none; font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: #E3F6EA; color: #1E7A44">연결됨</span>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 15px; font-weight: 700">팬 이름 <span style="font-weight: 400; color: #4B4F5A; font-size: 13px">· 팬미팅 명단에 보여요, 나중에 바꿀 수 있어요</span></span>
+        <input type="text" value="하루팬" autocomplete="nickname" style="height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 8px; border: 1px solid #C9CCD3; background: #F4F5F7; color: #15161A; font-family: inherit; font-size: 17px">
+      </label>
+      <div style="padding: 12px 14px; border-radius: 8px; background: #F4F5F7; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 15px; font-weight: 700">카카오에서 받는 정보</span>
+        <span style="font-size: 13px; color: #4B4F5A; line-height: 1.6">필수: 닉네임, 프로필 사진<br>선택: 이메일, 휴대폰 번호(팬미팅 확정·입장 알림용)<br>받는 항목은 카카오 동의 화면에서 직접 고를 수 있어요</span>
+      </div>
+      <button onClick="{{toggleTalk}}" role="checkbox" aria-checked="{{talkChecked}}" style="min-height: 52px; padding: 0 12px; border: 1px solid #E3E5EA; border-radius: 8px; background: #FFFFFF; color: #15161A; font-family: inherit; font-size: 15px; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer">
+        <span aria-hidden="true" style="{{talkBoxStyle}}">
+          <sc-if value="{{talkOn}}" hint-placeholder-val="{{ true }}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </sc-if>
+        </span>
+        <span style="line-height: 1.4"><b>카카오톡으로 알림 받기</b> <span style="color: #4B4F5A">(선택) · 모집 성공·마감 임박을 알려 드려요</span></span>
+      </button>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{isPhoneFlow}}" hint-placeholder-val="{{ false }}">
+    <section aria-labelledby="h-phone" style="flex: none; padding: 20px 16px 0; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <h2 id="h-phone" style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3">휴대폰 번호로 계속하기</h2>
+        <button onClick="{{backToStart}}" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #4B4F5A; font-family: inherit; font-size: 15px; text-decoration: underline; cursor: pointer">다른 방법으로</button>
+      </div>
+      <label style="height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 8px; border: 1px solid #C9CCD3; background: #F4F5F7; display: flex; align-items: center; gap: 10px">
+        <span style="flex: none; font-size: 15px; font-weight: 700; color: #4B4F5A">휴대폰 번호</span>
+        <input type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" style="flex: 1; min-width: 0; height: 48px; border: 0; background: transparent; color: #15161A; font-family: inherit; font-size: 17px; font-variant-numeric: tabular-nums">
+      </label>
+      <button onClick="{{sendCode}}" style="{{sendStyle}}">{{sendLabel}}</button>
+
+      <sc-if value="{{isCode}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 4px">
+          <p role="status" style="margin: 0; font-size: 15px; color: #15161A; line-height: 1.5">문자로 받은 인증번호 6자리를 넣어 주세요</p>
+          <fieldset style="margin: 0; padding: 0; border: 0">
+            <legend class="sr">인증번호 6자리</legend>
+            <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+              <sc-for list="{{codeBoxes}}" as="cb" hint-placeholder-count="6">
+                <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="{{cb.label}}" style="{{cb.style}}">
+              </sc-for>
+            </div>
+          </fieldset>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+            <span style="font-size: 13px; color: #9A5B00; font-weight: 700; font-variant-numeric: tabular-nums">남은 시간 [제한 시간]</span>
+            <button onClick="{{sendCode}}" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #4B4F5A; font-family: inherit; font-size: 15px; text-decoration: underline; cursor: pointer">인증번호 다시 받기</button>
+          </div>
+        </div>
+      </sc-if>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{showFinish}}" hint-placeholder-val="{{ false }}">
+  <section aria-labelledby="h-agree" style="flex: none; margin: 24px 16px 0; padding: 16px; border-radius: 12px; border: 1px solid #E3E5EA; display: flex; flex-direction: column; gap: 4px">
+    <h2 id="h-agree" style="margin: 0 0 4px; font-size: 18px; font-weight: 700; line-height: 1.3">약관 동의</h2>
+    <button role="checkbox" aria-checked="{{allChecked}}" onClick="{{toggleAll}}" style="min-height: 52px; padding: 0 12px; border: 0; border-radius: 8px; background: #F4F5F7; color: #15161A; font-family: inherit; font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer">
+      <span aria-hidden="true" style="{{allBoxStyle}}">
+        <sc-if value="{{isAll}}" hint-placeholder-val="{{ false }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+        </sc-if>
+      </span>
+      전체 동의 (선택 포함)
+    </button>
+    <sc-for list="{{agreeItems}}" as="ag" hint-placeholder-count="4">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 4px">
+        <button role="checkbox" aria-checked="{{ag.checked}}" onClick="{{ag.toggle}}" style="flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #15161A; font-family: inherit; font-size: 15px; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer">
+          <span aria-hidden="true" style="{{ag.boxStyle}}">
+            <sc-if value="{{ag.on}}" hint-placeholder-val="{{ false }}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            </sc-if>
+          </span>
+          <span style="{{ag.tagStyle}}">{{ag.tag}}</span>
+          <span style="line-height: 1.4">{{ag.label}}</span>
+        </button>
+        <sc-if value="{{ag.hasView}}" hint-placeholder-val="{{ true }}">
+          <a href="#" aria-label="{{ag.viewAria}}" style="flex: none; min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #4B4F5A; text-decoration: underline">보기</a>
+        </sc-if>
+      </div>
+    </sc-for>
+    <div style="margin-top: 8px; padding: 12px; border-radius: 8px; background: #FFF1D6; display: flex; gap: 8px; align-items: flex-start">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A5B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 15px; font-weight: 700; color: #15161A; line-height: 1.4">만 14세 미만은 보호자 동의가 필요해요</span>
+        <span style="font-size: 13px; color: #4B4F5A; line-height: 1.5">보호자 확인 방법: [보호자 동의 절차]</span>
+        <a href="#" style="align-self: flex-start; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: #15161A; text-decoration: underline">보호자 동의 안내 보기</a>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <sc-if value="{{showFinish}}" hint-placeholder-val="{{ false }}">
+    <div style="flex: none; padding: 16px 16px 0; display: flex; flex-direction: column; gap: 8px">
+      <button onClick="{{finish}}" aria-disabled="{{finishDisabled}}" style="{{finishStyle}}">{{finishLabel}}</button>
+      <sc-if value="{{needRequired}}" hint-placeholder-val="{{ true }}">
+        <p style="margin: 0; font-size: 13px; color: #4B4F5A; text-align: center">필수 항목 3개에 동의하면 시작할 수 있어요</p>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="flex: none; margin: 16px 16px 0; padding: 14px 16px; border-radius: 12px; background: #E3F6EA; color: #1E7A44; display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 15px; font-weight: 700; line-height: 1.4">{{doneText}}</span>
+      <a href="Star.dc.html" style="align-self: flex-start; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: #15161A; text-decoration: underline">하루에게 만나고 싶어요 누르러 가기 ›</a>
+    </div>
+  </sc-if>
+
+  <div style="flex: none; padding: 20px 16px 0; display: flex; justify-content: center">
+    <a href="Main.dc.html" style="min-height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 700; color: #4B4F5A">
+      로그인 없이 둘러보기
+      <span aria-hidden="true" style="font-size: 16px">›</span>
+    </a>
+  </div>
+
+  <p style="flex: none; margin: 8px 16px 0; font-size: 13px; color: #4B4F5A; line-height: 1.5; text-align: center">만나고 싶어요는 무료예요 · 카드 등록 없음 · 자동 결제 없음</p>
+
+  <div aria-hidden="true" style="flex: none; height: 110px"></div>
+
+  <nav aria-label="아래 메뉴" style="position: absolute; left: 0; right: 0; bottom: 0; height: calc(76px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); border-top: 1px solid #E3E5EA; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); box-sizing: border-box">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+      <a href="{{t.href}}" aria-current="{{t.current}}" style="{{t.style}}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="{{t.fill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+        <span style="font-size: 13px; line-height: 1.3">{{t.label}}</span>
+        <span aria-hidden="true" style="{{t.barStyle}}"></span>
+      </a>
+    </sc-for>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1720}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      step: 'start',
+      lang: 'ko',
+      liveMsg: '',
+      talk: true,
+      done: false,
+      agree: { age: false, terms: false, privacy: false, marketing: false }
+    };
+  }
+  renderVals() {
+    const step = this.state.step;
+    const isStart = step === 'start';
+    const isCode = step === 'code';
+    const isKakao = step === 'kakao';
+    const talk = this.state.talk;
+    const ag = this.state.agree;
+    const allRequired = ag.age && ag.terms && ag.privacy;
+    const isAll = allRequired && ag.marketing;
+
+    const boxStyle = (on, size) => 'flex: none; width: ' + size + 'px; height: ' + size + 'px; box-sizing: border-box; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid ' + (on ? '#15161A' : '#C9CCD3') + '; background: ' + (on ? '#15161A' : '#FFFFFF');
+
+    const defs = [
+      ['age', '필수', '만 14세 이상이에요', false],
+      ['terms', '필수', '이용약관 동의', true],
+      ['privacy', '필수', '개인정보 수집·이용 동의 (개인정보 처리방침)', true],
+      ['marketing', '선택', '새 팬미팅·마감 알림 받기 (광고성 정보)', true]
+    ];
+    const agreeItems = defs.map(([key, tag, label, hasView]) => {
+      const on = !!ag[key];
+      const req = tag === '필수';
+      return {
+        tag, label, hasView, on,
+        checked: on ? 'true' : 'false',
+        viewAria: label + ' 전문 보기',
+        boxStyle: boxStyle(on, 22),
+        tagStyle: 'flex: none; font-size: 13px; font-weight: 700; padding: 1px 6px; border-radius: 4px; ' + (req ? 'background: #FFF1D6; color: #9A5B00' : 'background: #F1F2F4; color: #4B4F5A'),
+        toggle: () => {
+          const next = Object.assign({}, ag);
+          next[key] = !on;
+          this.setState({ agree: next, liveMsg: label + (on ? ' 동의를 풀었어요' : ' 동의했어요') });
+        }
+      };
+    });
+
+    const codeBoxes = [1, 2, 3, 4, 5, 6].map((n) => ({
+      label: '인증번호 ' + n + '번째 자리',
+      style: 'width: 100%; height: 56px; box-sizing: border-box; border-radius: 8px; border: ' + (n === 1 ? '2px solid #15161A' : '1px solid #C9CCD3') + '; background: #F4F5F7; color: #15161A; font-family: inherit; font-size: 22px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums'
+    }));
+
+    const orange = 'height: 52px; border: 0; border-radius: 8px; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; background: #FF8A3D; color: #1A0E05';
+    const ghost = 'height: 52px; border-radius: 8px; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; border: 1px solid #C9CCD3; background: #FFFFFF; color: #15161A';
+    const finishOff = 'height: 52px; border: 0; border-radius: 8px; font-family: inherit; font-size: 17px; font-weight: 700; cursor: not-allowed; background: #E8E9ED; color: #4B4F5A';
+
+    const tabDefs = [
+      ['홈', 'Main.dc.html', 'M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-7h-6v7H4a1 1 0 01-1-1z'],
+      ['지도', 'Map.dc.html', 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14'],
+      ['내 신청', 'MyJoin.dc.html', 'M3 7h18v4a2 2 0 000 4v4H3v-4a2 2 0 000-4zM9 7v12'],
+      ['찜', '#', 'M12 20s-7-4.4-9-8.8C1.8 8.2 3.8 5 7 5c2 0 3.2 1 4 2.3h2C13.8 6 15 5 17 5c3.2 0 5.2 3.2 4 6.2C19 15.6 12 20 12 20z'],
+      ['내 정보', 'Login.dc.html', 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0']
+    ];
+    const tabs = tabDefs.map(([label, href, icon], i) => {
+      const cur = i === 4;
+      return {
+        label, href, icon,
+        current: cur ? 'page' : 'false',
+        fill: cur ? 'currentColor' : 'none',
+        barStyle: 'display: block; width: 24px; height: 2px; border-radius: 1px; background: ' + (cur ? '#FF8A3D' : 'transparent'),
+        style: 'display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 44px; color: ' + (cur ? '#B84E0B' : '#4B4F5A') + '; font-weight: ' + (cur ? '700' : '400')
+      };
+    });
+
+    const goal = 300;
+    const count = 270;
+    const ko = this.state.lang === 'ko';
+    return {
+      liveMsg: this.state.liveMsg,
+      langLabel: ko ? '한국어' : 'English',
+      langAria: ko ? '언어 바꾸기, 지금 한국어' : '언어 바꾸기, 지금 English',
+      toggleLang: () => this.setState({ lang: ko ? 'en' : 'ko' }),
+
+      goal, count,
+      remain: goal - count,
+      pct: Math.round(count / goal * 100),
+      valueText: goal + '명 중 ' + count + '명, 마감 3일 남음',
+
+      isStart,
+      isPhoneFlow: step === 'phone' || isCode,
+      isCode,
+      isKakao,
+      showFinish: isCode || isKakao,
+      talkOn: talk,
+      talkChecked: talk ? 'true' : 'false',
+      talkBoxStyle: boxStyle(talk, 22).replace('#15161A', '#15161A'),
+      toggleTalk: () => this.setState({ talk: !talk, liveMsg: talk ? '카카오톡 알림을 껐어요' : '카카오톡 알림을 켰어요' }),
+      startKakao: () => this.setState({ step: 'kakao', done: false, liveMsg: '카카오 계정이 연결됐어요. 팬 이름과 약관을 확인해 주세요' }),
+      doneText: isKakao ? '카카오로 가입이 끝났어요' : '가입이 끝났어요',
+      startPhone: () => this.setState({ step: 'phone', done: false, liveMsg: '휴대폰 번호를 넣어 주세요' }),
+      backToStart: () => this.setState({ step: 'start', done: false, liveMsg: '로그인 방법 고르기로 돌아왔어요' }),
+      sendCode: () => this.setState({ step: 'code', done: false, liveMsg: '인증번호를 보냈어요. 문자로 받은 6자리를 넣어 주세요' }),
+      sendLabel: isCode ? '번호 바꿔서 다시 받기' : '인증번호 받기',
+      sendStyle: isCode ? ghost : orange,
+      codeBoxes,
+
+      agreeItems,
+      isAll,
+      allChecked: isAll ? 'true' : 'false',
+      allBoxStyle: boxStyle(isAll, 24),
+      toggleAll: () => {
+        const v = !isAll;
+        this.setState({ agree: { age: v, terms: v, privacy: v, marketing: v }, liveMsg: v ? '전체 동의했어요' : '전체 동의를 풀었어요' });
+      },
+
+      needRequired: !allRequired,
+      finishDisabled: allRequired ? 'false' : 'true',
+      finishLabel: isKakao ? '동의하고 카카오로 시작하기' : '동의하고 시작하기',
+      finishStyle: allRequired ? orange : finishOff,
+      finish: () => {
+        if (!allRequired) {
+          this.setState({ liveMsg: '필수 항목 3개에 동의해 주세요' });
+          return;
+        }
+        this.setState({ done: true, liveMsg: '가입이 끝났어요' });
+      },
+      isDone: this.state.done,
+
+      tabs
+    };
+  }
+}
+</script>
+</body>
+</html>
